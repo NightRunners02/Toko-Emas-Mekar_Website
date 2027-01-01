@@ -11,6 +11,11 @@
     "lint": "node --check server.js && node --check assets/js/main.js && node --check admin/shared/admin-app.js"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^6.0.3",
+    "@fontsource/playfair-display": "^6.0.2",
+    "@fontsource/plus-jakarta-sans": "^6.0.2",
+    "@fontsource/poppins": "^6.0.0",
+    "@iconscout/unicons": "^4.4.0",
     "express": "^4.21.2"
   }
 }

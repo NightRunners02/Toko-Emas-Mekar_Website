@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kebijakan Privasi — Toko Emas Mekar</title>
+  <meta name="description" content="Kebijakan Privasi Toko Emas Mekar: Komitmen perlindungan data pribadi pelanggan perhiasan sesuai UU PDP No. 27 Tahun 2022.">
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png" sizes="192x192">
+
+  <!-- Fonts: Local WOFF2 + Google Fonts fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="/assets/css/unicons.css">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-muted: #64748b;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: #fef3c7;
+      --gold-primary: #d97706;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --blue-soft: #e0f2fe;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Header */
+    .legal-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .header-brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-nav a {
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .header-nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(180, 83, 9, 0.2);
+    }
+
+    .header-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero Banner */
+    .legal-hero {
+      background: linear-gradient(135deg, #091e3a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 56px 24px 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .legal-hero::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    .breadcrumbs a {
+      color: #cbd5e1;
+    }
+
+    .breadcrumbs a:hover {
+      color: #38bdf8;
+    }
+
+    .badge-legal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      color: #cbd5e1;
+      max-width: 760px;
+      margin: 0 0 20px;
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: #94a3b8;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tab Switcher */
+    .legal-tabs-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+    }
+
+    .legal-tab-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 20px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink-muted);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .legal-tab-item:hover {
+      color: var(--accent);
+      background: var(--bg-canvas);
+    }
+
+    .legal-tab-item.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Main Content Layout */
+    .main-layout {
+      max-width: 1240px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar */
+    .legal-sidebar {
+      position: sticky;
+      top: 90px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--bg-subtle);
+      color: var(--accent);
+      padding-left: 16px;
+    }
+
+    .sidebar-actions {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-action.btn-wa {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-action.btn-wa:hover {
+      background: #15803d;
+    }
+
+    /* Content Area */
+    .legal-content {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 44px 48px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legal-section {
+      margin-bottom: 44px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legal-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: #0284c7;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    .legal-content p {
+      margin: 0 0 16px;
+      color: #334155;
+    }
+
+    .legal-content ul, .legal-content ol {
+      margin: 0 0 18px 24px;
+      padding: 0;
+      color: #334155;
+    }
+
+    .legal-content li {
+      margin-bottom: 8px;
+    }
+
+    .callout-box {
+      border-left: 4px solid #0284c7;
+      background: #f0f9ff;
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #0c4a6e;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Footer */
+    .legal-footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 40px 24px 30px;
+      border-top: 1px solid #1e293b;
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+    }
+
+    .footer-links a:hover {
+      color: #fbbf24;
+    }
+
+    .footer-copy {
+      max-width: 1240px;
+      margin: 0 auto;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .legal-sidebar {
+        position: relative;
+        top: 0;
+      }
+      .legal-content {
+        padding: 28px 24px;
+      }
+      .hero-title {
+        font-size: 26px;
+      }
+    }
+
+    @media print {
+      .legal-header, .legal-tabs-bar, .legal-sidebar, .legal-footer, .breadcrumbs, .btn-action {
+        display: none !important;
+      }
+      .main-layout {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+      .legal-content {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="legal-header">
+    <div class="header-inner">
+      <a href="/" class="header-brand">
+        <img src="/assets/images/MEKAR JEWRLY 2-01.png" alt="Logo Toko Emas Mekar">
+        <span>Toko Emas <strong style="color: var(--accent);">Mekar</strong></span>
+      </a>
+      <nav class="header-nav">
+        <a href="/">Beranda</a>
+        <a href="/#about">Tentang</a>
+        <a href="/#menu">Perhiasan</a>
+        <a href="/#contact">Kontak</a>
+        <a href="/checkout/" class="header-btn">
+          <i class="uil uil-shopping-bag"></i>
+          <span>Checkout &amp; Keranjang</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="legal-hero">
+    <div class="hero-container">
+      <div class="breadcrumbs">
+        <a href="/">Beranda</a>
+        <i class="uil uil-angle-right"></i>
+        <span>Dokumen Legal</span>
+        <i class="uil uil-angle-right"></i>
+        <span style="color: #38bdf8;">Kebijakan Privasi</span>
+      </div>
+      <div class="badge-legal">
+        <i class="uil uil-shield-check"></i> Kepatuhan UU PDP No. 27 Tahun 2022
+      </div>
+      <h1 class="hero-title font-serif">Kebijakan Privasi (Privacy Policy)</h1>
+      <p class="hero-desc">
+        Toko Emas Mekar berkomitmen penuh menjaga kerahasiaan dan keamanan data pribadi pelanggan. Ketahui bagaimana kami mengumpulkan, menggunakan, dan melindungi data transaksi perhiasan Anda.
+      </p>
+      <div class="hero-meta">
+        <span><i class="uil uil-calendar-alt"></i> Berlaku Sejak: 1 Januari 2024</span>
+        <span><i class="uil uil-sync"></i> Terakhir Diperbarui: Januari 2025</span>
+        <span><i class="uil uil-lock-alt"></i> Enkripsi Database: Row Level Security (RLS)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs Navigation -->
+  <div class="legal-tabs-bar">
+    <div class="tabs-container">
+      <a href="/syarat-ketentuan/" class="legal-tab-item">
+        <i class="uil uil-file-contract-dollar"></i> Syarat &amp; Ketentuan (S&amp;K)
+      </a>
+      <a href="/kebijakan-privasi/" class="legal-tab-item active">
+        <i class="uil uil-shield-check"></i> Kebijakan Privasi
+      </a>
+      <a href="/kebijakan-cookie/" class="legal-tab-item">
+        <i class="uil uil-cookie"></i> Kebijakan Cookie
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <main class="main-layout">
+    <!-- Sticky TOC -->
+    <aside class="legal-sidebar">
+      <h3 class="sidebar-heading">Daftar Isi Privasi</h3>
+      <ul class="toc-list">
+        <li><a href="#komitmen-privasi" class="toc-link">1. Komitmen &amp; Landasan Hukum</a></li>
+        <li><a href="#data-dikumpulkan" class="toc-link">2. Data yang Kami Kumpulkan</a></li>
+        <li><a href="#tujuan-pengolahan" class="toc-link">3. Tujuan Penggunaan Data</a></li>
+        <li><a href="#keamanan-enkripsi" class="toc-link">4. Keamanan &amp; Enkripsi Data</a></li>
+        <li><a href="#pihak-ketiga" class="toc-link">5. Pengungkapan Pihak Ketiga</a></li>
+        <li><a href="#hak-subjek-data" class="toc-link">6. Hak-Hak Anda sebagai Pelanggan</a></li>
+        <li><a href="#retensi-data" class="toc-link">7. Penyimpanan &amp; Retensi Data</a></li>
+        <li><a href="#kontak-dpo" class="toc-link">8. Petugas Perlindungan Data (DPO)</a></li>
+      </ul>
+
+      <div class="sidebar-actions">
+        <button class="btn-action" onclick="window.print()">
+          <i class="uil uil-print"></i> Cetak / Simpan PDF
+        </button>
+        <a href="https://wa.me/+6281256653063?text=Halo%20Toko%20Emas%20Mekar,%20saya%20ingin%20berkonsultasi%20tentang%20Data%20Privasi" target="_blank" rel="noopener" class="btn-action btn-wa">
+          <i class="uil uil-whatsapp"></i> Hubungi Tim Privasi
+        </a>
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <article class="legal-content">
+
+      <!-- 1 -->
+      <section id="komitmen-privasi" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">1</span>
+          Komitmen &amp; Landasan Hukum Perlindungan Data
+        </h2>
+        <p>
+          Kebijakan Privasi ini menjelaskan komitmen <strong>Toko Emas Mekar</strong> dalam mengelola, melindungi, dan menghormati hak privasi setiap pengunjung situs dan pelanggan perhiasan kami. Kebijakan ini disusun berdasarkan <strong>Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Perlindungan Data Pribadi (UU PDP)</strong> serta peraturan perundang-undangan terkait lainnya.
+        </p>
+        <p>
+          Kami menyadari bahwa informasi pelanggan perhiasan berharga dan logam mulia memerlukan tingkat kehati-hatian, keamanan, dan kerahasiaan tertinggi.
+        </p>
+      </section>
+
+      <!-- 2 -->
+      <section id="data-dikumpulkan" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">2</span>
+          Data Pribadi yang Kami Kumpulkan
+        </h2>
+        <p>
+          Kami hanya mengumpulkan data pribadi yang relevan dan dibutuhkan untuk kelancaran transaksi, penerbitan surat nota emas, dan pengiriman:
+        </p>
+        <ul>
+          <li><strong>Data Identitas &amp; Kontak:</strong> Nama lengkap, nomor telepon aktif / nomor WhatsApp, serta alamat email (opsional).</li>
+          <li><strong>Data Pengiriman &amp; Logistik:</strong> Alamat lengkap tujuan pengiriman (jalan, nomor rumah, kelurahan, kecamatan, kota/kabupaten, provinsi, dan kode pos) serta instruksi khusus kurir pengantar.</li>
+          <li><strong>Data Spesifikasi Perhiasan:</strong> Ukuran lingkar jari (cincin), panjang pergelangan (gelang), permintaan grafir nama khusus pada emas, dan preferensi kadar karat (8K - 24K atau Perak 925).</li>
+          <li><strong>Data Transaksi:</strong> Nomor pesanan (Order Code), riwayat barang yang dibeli, bukti transfer pembayaran, status pembayaran, serta rincian nota pembelian.</li>
+          <li><strong>Data Komunikasi:</strong> Pesan pertanyaan melalui formulir kontak website, obrolan konsultasi WhatsApp resmi, atau pendaftaran email newsletter promo emas.</li>
+        </ul>
+      </section>
+
+      <!-- 3 -->
+      <section id="tujuan-pengolahan" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">3</span>
+          Tujuan Penggunaan &amp; Pemrosesan Data
+        </h2>
+        <p>Data pribadi yang Anda berikan diproses secara sah untuk tujuan-tujuan berikut:</p>
+        <ol>
+          <li><strong>Pemrosesan Pesanan:</strong> Mengonfirmasi pesanan katalog, memulai proses peleburan/pembuatan custom perhiasan, serta menerbitkan Surat Nota Resmi Toko Emas Mekar.</li>
+          <li><strong>Komunikasi Pengiriman:</strong> Mengirimkan nomor resi ekspedisi, tautan pelacakan kurir asuransi, dan estimasi waktu paket tiba melalui pesan WhatsApp.</li>
+          <li><strong>Layanan Purna Jual &amp; Buyback:</strong> Memverifikasi riwayat kepemilikan emas saat pelanggan hendak melakukan klaim garansi servis, pencucian ulang, atau penjualan kembali (buyback) ke toko kami.</li>
+          <li><strong>Keamanan Transaksi:</strong> Mencegah tindakan penipuan, pemalsuan bukti bayar, atau penyalahgunaan identitas.</li>
+          <li><strong>Informasi Promo (Opsional):</strong> Mengirimkan buletin informasi harga emas terkini dan penawaran koleksi perhiasan terbaru bagi pelanggan yang secara sukarela mendaftarkan email ke newsletter toko kami.</li>
+        </ol>
+      </section>
+
+      <!-- 4 -->
+      <section id="keamanan-enkripsi" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">4</span>
+          Keamanan &amp; Enkripsi Data
+        </h2>
+        <p>
+          Kami menerapkan langkah-langkah teknis dan organisasional yang ketat untuk melindungi data pribadi Anda dari akses tidak sah, kebocoran, atau perubahan data:
+        </p>
+        <ul>
+          <li><strong>Protokol SSL/TLS:</strong> Seluruh pertukaran data antara browser Anda dan server kami dienkripsi menggunakan sertifikat keamanan SSL/HTTPS 256-bit.</li>
+          <li><strong>Row Level Security (RLS) Database:</strong> Database PostgreSQL / Supabase kami dilengkapi kebijakan keamanan baris (RLS), memastikan data pesanan hanya dapat diakses oleh staf berwenang yang telah terautentikasi melalui login admin terlindungi.</li>
+          <li><strong>Prinsip Kerahasiaan Staf:</strong> Seluruh tim pengrajin dan administrasi Toko Emas Mekar terikat oleh perjanjian kerahasiaan dan tidak diperkenankan menyebarluaskan data pelanggan kepada pihak luar.</li>
+        </ul>
+
+        <div class="callout-box">
+          <div class="callout-title"><i class="uil uil-lock-alt"></i> Kami Tidak Pernah Menjual Data Anda</div>
+          Toko Emas Mekar memiliki prinsip etika bisnis yang teguh: kami <strong>tidak pernah menjual, menyewakan, atau memperdagangkan data pribadi pelanggan</strong> kepada pihak ketiga atau jaringan periklanan manapun.
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section id="pihak-ketiga" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">5</span>
+          Pengungkapan Terbatas kepada Pihak Ketiga
+        </h2>
+        <p>
+          Data pribadi Anda hanya dapat diteruskan kepada pihak ketiga dalam batas-batas yang sangat terbatas dan semata-mata demi pemenuhan transaksi:
+        </p>
+        <ul>
+          <li><strong>Jasa Ekspedisi Logistik Berizin:</strong> Nama, nomor telepon, dan alamat tujuan diteruskan kepada kurir resmi berasuransi (seperti JNE YES, SiCepat, atau Paxel) khusus untuk keperluan pengantaran paket fisik perhiasan.</li>
+          <li><strong>Kepatuhan Hukum:</strong> Apabila diwajibkan oleh penetapan pengadilan, proses penyidikan resmi aparat kepolisian, atau ketentuan hukum yang sah di wilayah Republik Indonesia.</li>
+        </ul>
+      </section>
+
+      <!-- 6 -->
+      <section id="hak-subjek-data" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">6</span>
+          Hak-Hak Anda sebagai Pemilik Data Pribadi
+        </h2>
+        <p>
+          Berdasarkan UU Perlindungan Data Pribadi Indonesia, Anda memiliki hak-hak fundamental berikut:
+        </p>
+        <ul>
+          <li><strong>Hak Akses &amp; Salinan:</strong> Anda berhak menanyakan data apa saja yang tercatat dalam sistem kami terkait transaksi pembelian perhiasan Anda.</li>
+          <li><strong>Hak Koreksi / Pembaruan:</strong> Anda berhak meminta pembetulan apabila ada kekeliruan penulisan nama, alamat pengiriman, atau nomor kontak WhatsApp.</li>
+          <li><strong>Hak Penghapusan (Right to Erasure):</strong> Anda berhak meminta penghapusan data kontak Anda dari daftar newsletter atau pemasaran kami kapan saja.</li>
+          <li><strong>Hak Menolak Komunikasi Pemasaran:</strong> Anda dapat berhenti berlangganan buletin email melalui tautan 'Unsubscribe' yang tersedia di setiap email buletin.</li>
+        </ul>
+      </section>
+
+      <!-- 7 -->
+      <section id="retensi-data" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">7</span>
+          Penyimpanan &amp; Retensi Data
+        </h2>
+        <p>
+          Data transaksi pembelian emas dan perak disimpan selama periode yang diwajibkan oleh undang-undang perpajakan dan ketentuan perdagangan logam mulia di Indonesia (umumnya 5 hingga 10 tahun). Hal ini juga bermanfaat bagi Anda agar riwayat kepemilikan perhiasan tetap dapat kami lacak apabila Anda membutuhkan cetak ulang nota atau melakukan buyback di masa mendatang.
+        </p>
+      </section>
+
+      <!-- 8 -->
+      <section id="kontak-dpo" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">8</span>
+          Hubungi Petugas Perlindungan Data (DPO)
+        </h2>
+        <p>
+          Apabila Anda memiliki pertanyaan, keberatan, atau ingin mengajukan permohonan hak subjek data terkait kebijakan privasi kami, silakan menghubungi Tim Privasi Toko Emas Mekar:
+        </p>
+        <ul>
+          <li><strong>Nama Usaha:</strong> Toko Emas Mekar</li>
+          <li><strong>WhatsApp Customer Care:</strong> <a href="https://wa.me/+6281256653063" target="_blank" rel="noopener">+62 812-5665-3063</a></li>
+          <li><strong>Instagram Resmi:</strong> <a href="https://www.instagram.com/tokoemasmekar" target="_blank" rel="noopener">@tokoemasmekar</a></li>
+          <li><strong>Jam Operasional Layanan:</strong> Setiap Hari, 08.00 - 21.00 WITA</li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Legal Footer -->
+  <footer class="legal-footer">
+    <div class="footer-inner">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="/assets/images/MEKAR JEWRLY 2-01.png" alt="Logo" style="width: 38px; height: 38px; border-radius: 50%; background: #fff;">
+        <span style="color: #ffffff; font-weight: 600;">Toko Emas Mekar</span>
+        <span style="color: #64748b;">— Kilau Kepercayaan, Investasi Berharga</span>
+      </div>
+      <div class="footer-links">
+        <a href="/syarat-ketentuan/">Syarat &amp; Ketentuan</a>
+        <a href="/kebijakan-privasi/">Kebijakan Privasi</a>
+        <a href="/kebijakan-cookie/">Kebijakan Cookie</a>
+        <a href="/checkout/">Keranjang &amp; Checkout</a>
+        <a href="/admin/login/">Portal Admin</a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      &copy; 2024 - 2025 Toko Emas Mekar. Hak Cipta Dilindungi Undang-Undang. Seluruh data transaksi dilindungi sesuai ketentuan UU PDP Indonesia.
+    </div>
+  </footer>
+
+</body>
+</html>

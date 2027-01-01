@@ -238,6 +238,49 @@ $(document).ready(function ($) {
     $(".scrolltop").on("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
+
+    function initCookieBanner() {
+        try {
+            if (localStorage.getItem("mekar_cookie_consent_v1") === "accepted") {
+                return;
+            }
+        } catch (e) {
+            return;
+        }
+
+        var banner = document.createElement("div");
+        banner.id = "mekar-cookie-banner";
+        banner.style.cssText = "position:fixed;bottom:20px;left:20px;right:20px;max-width:840px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:16px 22px;border-radius:12px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.4),0 8px 10px -6px rgba(0,0,0,0.3);z-index:99999;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border:1px solid rgba(255,255,255,0.12);font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;line-height:1.5;";
+        banner.innerHTML = '<div style="display:flex;align-items:center;gap:12px;flex:1;min-width:260px;">' +
+            '<span style="font-size:24px;line-height:1;">🍪</span>' +
+            '<div><strong style="color:#ffffff;display:block;margin-bottom:2px;">Transparansi Cookie &amp; Privasi Toko Emas Mekar</strong>' +
+            '<span style="color:#cbd5e1;">Kami menggunakan cookie &amp; penyimpanan lokal untuk menyimpan keranjang belanja perhiasan Anda. Pelajari <a href="/kebijakan-cookie/" style="color:#fbbf24;text-decoration:underline;">Kebijakan Cookie</a> dan <a href="/kebijakan-privasi/" style="color:#fbbf24;text-decoration:underline;">Kebijakan Privasi</a> kami.</span></div></div>' +
+            '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">' +
+            '<button id="cookie-accept-btn" style="background:#d97706;color:#ffffff;border:none;padding:8px 18px;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer;transition:background 0.2s;">Saya Mengerti / Setujui</button>' +
+            '<a href="/kebijakan-cookie/" style="background:rgba(255,255,255,0.1);color:#e2e8f0;padding:8px 14px;border-radius:6px;font-weight:500;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,0.15);">Pelajari</a>' +
+            '</div>';
+
+        document.body.appendChild(banner);
+
+        var btn = document.getElementById("cookie-accept-btn");
+        if (btn) {
+            btn.addEventListener("click", function () {
+                try {
+                    localStorage.setItem("mekar_cookie_consent_v1", "accepted");
+                } catch (e) {}
+                banner.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+                banner.style.opacity = "0";
+                banner.style.transform = "translateY(20px)";
+                setTimeout(function () {
+                    if (banner.parentNode) {
+                        banner.parentNode.removeChild(banner);
+                    }
+                }, 350);
+            });
+        }
+    }
+
+    setTimeout(initCookieBanner, 800);
 });
 
 

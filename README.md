@@ -36,12 +36,22 @@ Platform web resmi **Toko Emas Mekar** yang terdiri dari etalase storefront publ
 ├── LICENSE.txt                     # Lisensi proyek
 │
 ├── assets/                         # Aset statis storefront publik
-│   ├── css/                        # Bootstrap, Swiper, Fancybox & style.css
+│   ├── css/                        # Bootstrap, Swiper, Fancybox, fonts.css, unicons.css & style.css
 │   ├── js/                         # Vendor JS & main.js
+│   ├── fonts/                      # Self-hosted WOFF2 fonts (Poppins, Playfair, Plus Jakarta Sans, Unicons)
 │   └── images/                     # Foto produk, jasa, tim, brand & video
 │
 ├── checkout/
 │   └── index.html                  # Halaman Checkout & Preview Barang yang Dibeli
+│
+├── syarat-ketentuan/
+│   └── index.html                  # Syarat & Ketentuan (S&K) Transaksi & Buyback Perhiasan
+│
+├── kebijakan-privasi/
+│   └── index.html                  # Kebijakan Privasi (UU PDP No. 27 Tahun 2022)
+│
+├── kebijakan-cookie/
+│   └── index.html                  # Kebijakan Cookie & Pengelolaan Local Storage
 │
 ├── database/
 │   └── supabase_schema.sql         # Skema SQL PostgreSQL + RLS + Seed Data Supabase

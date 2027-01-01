@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kebijakan Cookie — Toko Emas Mekar</title>
+  <meta name="description" content="Kebijakan Cookie Toko Emas Mekar: Penjelasan transparan mengenai cookie, penyimpanan lokal (localStorage), dan preferensi privasi Anda.">
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png" sizes="192x192">
+
+  <!-- Fonts: Local WOFF2 + Google Fonts fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="/assets/css/unicons.css">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-muted: #64748b;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: #fef3c7;
+      --cookie-amber: #d97706;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .tabular {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .legal-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .header-brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-nav a {
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .header-nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(180, 83, 9, 0.2);
+    }
+
+    .header-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero Banner */
+    .legal-hero {
+      background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+      color: #ffffff;
+      padding: 56px 24px 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .legal-hero::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #a8a29e;
+      margin-bottom: 16px;
+    }
+
+    .breadcrumbs a {
+      color: #e7e5e4;
+    }
+
+    .breadcrumbs a:hover {
+      color: #f59e0b;
+    }
+
+    .badge-legal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      color: #e7e5e4;
+      max-width: 760px;
+      margin: 0 0 20px;
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: #a8a29e;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tabs Navigation */
+    .legal-tabs-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+    }
+
+    .legal-tab-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 20px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink-muted);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .legal-tab-item:hover {
+      color: var(--accent);
+      background: var(--bg-canvas);
+    }
+
+    .legal-tab-item.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Main Layout */
+    .main-layout {
+      max-width: 1240px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar */
+    .legal-sidebar {
+      position: sticky;
+      top: 90px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--bg-subtle);
+      color: var(--accent);
+      padding-left: 16px;
+    }
+
+    .sidebar-actions {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-action.btn-reset {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+
+    .btn-action.btn-reset:hover {
+      background: #fde68a;
+      color: #92400e;
+    }
+
+    /* Content Area */
+    .legal-content {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 44px 48px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legal-section {
+      margin-bottom: 44px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legal-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    .legal-content p {
+      margin: 0 0 16px;
+      color: #334155;
+    }
+
+    .legal-content ul, .legal-content ol {
+      margin: 0 0 18px 24px;
+      padding: 0;
+      color: #334155;
+    }
+
+    .legal-content li {
+      margin-bottom: 8px;
+    }
+
+    .callout-box {
+      border-left: 4px solid var(--cookie-amber);
+      background: #fffbeb;
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #78350f;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cookie-table-wrap {
+      overflow-x: auto;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .cookie-table th {
+      background: var(--bg-subtle);
+      padding: 12px 16px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cookie-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .cookie-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cookie-table tr:hover td {
+      background: #fbfcfe;
+    }
+
+    .badge-cookie-type {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-essential {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-preference {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-thirdparty {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* Footer */
+    .legal-footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 40px 24px 30px;
+      border-top: 1px solid #1e293b;
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+    }
+
+    .footer-links a:hover {
+      color: #fbbf24;
+    }
+
+    .footer-copy {
+      max-width: 1240px;
+      margin: 0 auto;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .legal-sidebar {
+        position: relative;
+        top: 0;
+      }
+      .legal-content {
+        padding: 28px 24px;
+      }
+      .hero-title {
+        font-size: 26px;
+      }
+    }
+
+    @media print {
+      .legal-header, .legal-tabs-bar, .legal-sidebar, .legal-footer, .breadcrumbs, .btn-action {
+        display: none !important;
+      }
+      .main-layout {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+      .legal-content {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="legal-header">
+    <div class="header-inner">
+      <a href="/" class="header-brand">
+        <img src="/assets/images/MEKAR JEWRLY 2-01.png" alt="Logo Toko Emas Mekar">
+        <span>Toko Emas <strong style="color: var(--accent);">Mekar</strong></span>
+      </a>
+      <nav class="header-nav">
+        <a href="/">Beranda</a>
+        <a href="/#about">Tentang</a>
+        <a href="/#menu">Perhiasan</a>
+        <a href="/#contact">Kontak</a>
+        <a href="/checkout/" class="header-btn">
+          <i class="uil uil-shopping-bag"></i>
+          <span>Checkout &amp; Keranjang</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="legal-hero">
+    <div class="hero-container">
+      <div class="breadcrumbs">
+        <a href="/">Beranda</a>
+        <i class="uil uil-angle-right"></i>
+        <span>Dokumen Legal</span>
+        <i class="uil uil-angle-right"></i>
+        <span style="color: #fbbf24;">Kebijakan Cookie</span>
+      </div>
+      <div class="badge-legal">
+        <i class="uil uil-cookie"></i> Transparansi Privasi &amp; Browser Storage
+      </div>
+      <h1 class="hero-title font-serif">Kebijakan Cookie (Cookie Policy)</h1>
+      <p class="hero-desc">
+        Penjelasan transparan mengenai penggunaan Cookie dan Web Storage lokal pada situs Toko Emas Mekar untuk mendukung kemudahan keranjang belanja dan preferensi pengalaman Anda.
+      </p>
+      <div class="hero-meta">
+        <span><i class="uil uil-calendar-alt"></i> Berlaku Sejak: 1 Januari 2024</span>
+        <span><i class="uil uil-sync"></i> Terakhir Diperbarui: Januari 2025</span>
+        <span><i class="uil uil-database"></i> Teknologi: HTTP Cookies &amp; Web LocalStorage</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs Navigation -->
+  <div class="legal-tabs-bar">
+    <div class="tabs-container">
+      <a href="/syarat-ketentuan/" class="legal-tab-item">
+        <i class="uil uil-file-contract-dollar"></i> Syarat &amp; Ketentuan (S&amp;K)
+      </a>
+      <a href="/kebijakan-privasi/" class="legal-tab-item">
+        <i class="uil uil-shield-check"></i> Kebijakan Privasi
+      </a>
+      <a href="/kebijakan-cookie/" class="legal-tab-item active">
+        <i class="uil uil-cookie"></i> Kebijakan Cookie
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <main class="main-layout">
+    <!-- Sticky TOC -->
+    <aside class="legal-sidebar">
+      <h3 class="sidebar-heading">Daftar Isi Cookie</h3>
+      <ul class="toc-list">
+        <li><a href="#apa-itu-cookie" class="toc-link">1. Pengertian Cookie &amp; Storage</a></li>
+        <li><a href="#tujuan-penggunaan" class="toc-link">2. Mengapa Kami Menggunakannya</a></li>
+        <li><a href="#tabel-cookie" class="toc-link">3. Rincian Cookie yang Digunakan</a></li>
+        <li><a href="#cookie-pihak-ketiga" class="toc-link">4. Layanan Pihak Ketiga</a></li>
+        <li><a href="#cara-mengelola" class="toc-link">5. Cara Mengontrol &amp; Hapus</a></li>
+        <li><a href="#persetujuan" class="toc-link">6. Persetujuan &amp; Reset Preferensi</a></li>
+      </ul>
+
+      <div class="sidebar-actions">
+        <button class="btn-action btn-reset" onclick="resetCookiePreferences()">
+          <i class="uil uil-refresh"></i> Reset Preferensi Cookie
+        </button>
+        <button class="btn-action" onclick="window.print()">
+          <i class="uil uil-print"></i> Cetak / Simpan PDF
+        </button>
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <article class="legal-content">
+
+      <!-- 1 -->
+      <section id="apa-itu-cookie" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">1</span>
+          Pengertian Cookie &amp; Penyimpanan Web (LocalStorage)
+        </h2>
+        <p>
+          <strong>Cookie</strong> adalah berkas teks berukuran sangat kecil yang dikirimkan oleh situs web dan disimpan pada peramban (browser) perangkat Anda (komputer, tablet, atau smartphone) ketika Anda mengunjungi sebuah situs.
+        </p>
+        <p>
+          Selain cookie standar, situs Toko Emas Mekar juga memanfaatkan teknologi <strong>Web Storage API (localStorage)</strong> modern. Teknologi ini memungkinkan browser Anda menyimpan informasi secara aman tanpa mengirimkannya berulang-ulang ke server setiap kali berpindah halaman, sehingga halaman web dapat memuat jauh lebih cepat dan hemat kuota data internet.
+        </p>
+      </section>
+
+      <!-- 2 -->
+      <section id="tujuan-pengolahan" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">2</span>
+          Mengapa Toko Emas Mekar Menggunakan Cookie?
+        </h2>
+        <p>Kami menggunakan cookie dan penyimpanan lokal demi fungsi esensial berbelanja perhiasan online:</p>
+        <ul>
+          <li>
+            <strong>Mempertahankan Keranjang Belanja:</strong> Ketika Anda memilih cincin, gelang, atau anting di halaman etalase dan berpindah ke halaman lain atau ke halaman Checkout, barang yang telah Anda pilih tetap tersimpan rapi tanpa hilang.
+          </li>
+          <li>
+            <strong>Mengingat Status Persetujuan:</strong> Menghindari tampilan pop-up atau banner pemberitahuan yang berulang setiap kali Anda membuka halaman baru.
+          </li>
+          <li>
+            <strong>Keamanan &amp; Sesi Login Admin:</strong> Melindungi dashboard pengelolaan katalog perhiasan dan pesanan dari akses pihak ketiga yang tidak berhak.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3 -->
+      <section id="tabel-cookie" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">3</span>
+          Rincian Cookie &amp; Data Lokal yang Digunakan
+        </h2>
+        <p>Berikut adalah daftar lengkap teknologi penyimpanan yang aktif pada website Toko Emas Mekar:</p>
+
+        <div class="cookie-table-wrap">
+          <table class="cookie-table">
+            <thead>
+              <tr>
+                <th>Nama Kunci (Key)</th>
+                <th>Kategori</th>
+                <th>Tipe Penyimpanan</th>
+                <th>Masa Berlaku</th>
+                <th>Fungsi &amp; Kegunaan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>mekar_emas_cart_v1</code></td>
+                <td><span class="badge-cookie-type badge-essential">Esensial</span></td>
+                <td>Browser LocalStorage</td>
+                <td>30 Hari</td>
+                <td>Menyimpan item perhiasan yang dimasukkan ke keranjang belanja agar siap dibawa ke halaman Checkout.</td>
+              </tr>
+              <tr>
+                <td><code>mekar_cookie_consent_v1</code></td>
+                <td><span class="badge-cookie-type badge-preference">Preferensi</span></td>
+                <td>Browser LocalStorage</td>
+                <td>365 Hari</td>
+                <td>Menyimpan pilihan persetujuan Anda terhadap banner cookie website agar tidak muncul terus-menerus.</td>
+              </tr>
+              <tr>
+                <td><code>mekar_admin_session_v1</code></td>
+                <td><span class="badge-cookie-type badge-essential">Keamanan</span></td>
+                <td>Browser Session/Storage</td>
+                <td>Hingga Logout</td>
+                <td>Menyimpan token sesi login pengelola dan staf toko yang berwenang mengakses Dashboard Admin.</td>
+              </tr>
+              <tr>
+                <td><code>mekar_emas_admin_db_v1</code></td>
+                <td><span class="badge-cookie-type badge-essential">Operasional</span></td>
+                <td>Browser LocalStorage</td>
+                <td>Permanen</td>
+                <td>Menyimpan sinkronisasi katalog lokal, status pesanan, dan pengaturan operasional toko.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section id="cookie-pihak-ketiga" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">4</span>
+          Layanan &amp; Cookie Pihak Ketiga (Third-Party)
+        </h2>
+        <p>
+          Website kami mengintegrasikan sejumlah layanan pihak ketiga terpercaya untuk meningkatkan pengalaman Anda:
+        </p>
+        <ul>
+          <li><strong>Google Maps Embed:</strong> Digunakan untuk menampilkan peta interaktif dan navigasi rute menuju toko fisik kami di halaman depan. Google dapat menetapkan cookie mereka sendiri untuk menyimpan preferensi peta dan keamanan.</li>
+          <li><strong>Font Web Lokal:</strong> Seluruh font situs (Poppins, Playfair Display, Plus Jakarta Sans, Unicons) di-hosting secara mandiri pada server kami tanpa melacak penjelajahan Anda ke jaringan iklan pihak ketiga.</li>
+        </ul>
+      </section>
+
+      <!-- 5 -->
+      <section id="cara-mengelola" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">5</span>
+          Cara Mengontrol, Menonaktifkan &amp; Menghapus Cookie
+        </h2>
+        <p>
+          Anda memiliki kendali penuh atas cookie di perangkat Anda. Anda dapat mengatur browser Anda untuk menolak cookie atau menghapus cookie yang sudah ada:
+        </p>
+        <ul>
+          <li><strong>Google Chrome:</strong> Buka Pengaturan &gt; Privasi dan Keamanan &gt; Cookie dan Data Situs Lainnya.</li>
+          <li><strong>Mozilla Firefox:</strong> Buka Pengaturan &gt; Privasi &amp; Keamanan &gt; Cookie dan Data Situs.</li>
+          <li><strong>Apple Safari:</strong> Buka Preferensi &gt; Privasi &gt; Kelola Data Situs Web.</li>
+          <li><strong>Microsoft Edge:</strong> Buka Pengaturan &gt; Cookie dan Izin Situs &gt; Kelola dan Hapus Cookie.</li>
+        </ul>
+        <div class="callout-box">
+          <div class="callout-title"><i class="uil uil-info-circle"></i> Catatan Penting</div>
+          Jika Anda menonaktifkan penyimpanan lokal browser sepenuhnya, fitur keranjang belanja dan formulir checkout otomatis mungkin tidak dapat mempertahankan pilihan barang Anda ketika berpindah halaman.
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section id="persetujuan" class="legal-section">
+        <h2 class="section-title">
+          <span class="section-num">6</span>
+          Persetujuan Pengguna &amp; Tombol Reset
+        </h2>
+        <p>
+          Saat pertama kali mengunjungi website Toko Emas Mekar, Anda disajikan banner persetujuan cookie. Dengan mengklik <strong>"Saya Mengerti / Setujui"</strong>, Anda menyetujui penggunaan cookie dan local storage sebagaimana diuraikan dalam kebijakan ini.
+        </p>
+        <p>
+          Jika Anda ingin menarik kembali persetujuan atau ingin banner notifikasi muncul kembali untuk meninjau pilihan Anda, Anda dapat mengklik tombol di bawah ini:
+        </p>
+        <div style="margin-top: 16px;">
+          <button class="btn-action btn-reset" style="max-width: 300px;" onclick="resetCookiePreferences()">
+            <i class="uil uil-refresh"></i> Reset Preferensi Cookie Saya
+          </button>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Legal Footer -->
+  <footer class="legal-footer">
+    <div class="footer-inner">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="/assets/images/MEKAR JEWRLY 2-01.png" alt="Logo" style="width: 38px; height: 38px; border-radius: 50%; background: #fff;">
+        <span style="color: #ffffff; font-weight: 600;">Toko Emas Mekar</span>
+        <span style="color: #64748b;">— Kilau Kepercayaan, Investasi Berharga</span>
+      </div>
+      <div class="footer-links">
+        <a href="/syarat-ketentuan/">Syarat &amp; Ketentuan</a>
+        <a href="/kebijakan-privasi/">Kebijakan Privasi</a>
+        <a href="/kebijakan-cookie/">Kebijakan Cookie</a>
+        <a href="/checkout/">Keranjang &amp; Checkout</a>
+        <a href="/admin/login/">Portal Admin</a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      &copy; 2024 - 2025 Toko Emas Mekar. Hak Cipta Dilindungi Undang-Undang. Penggunaan cookie semata-mata untuk kelancaran keranjang belanja Anda.
+    </div>
+  </footer>
+
+  <script>
+    function resetCookiePreferences() {
+      try {
+        localStorage.removeItem('mekar_cookie_consent_v1');
+        alert('Preferensi cookie Anda telah di-reset! Banner persetujuan cookie akan ditampilkan kembali saat Anda mengunjungi halaman utama.');
+        window.location.href = '/';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  </script>
+
+</body>
+</html>
