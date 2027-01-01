@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newsletter — Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-shell"></div>
+
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Pelanggan Newsletter</h1>
+        <p class="page-subtitle">Daftar email pelanggan yang berlangganan promo dan informasi koleksi terbaru Toko Emas Mekar.</p>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-secondary" id="export-btn">Ekspor CSV</button>
+        <button type="button" class="btn btn-primary" id="add-btn">+ Tambah Email</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" class="input" id="search-input" placeholder="Cari alamat email subscriber...">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Email</th>
+              <th>Sumber</th>
+              <th>Tanggal Daftar</th>
+              <th>Status</th>
+              <th class="num-col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="subs-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="sub-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Tambah Subscriber</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-modal">Tutup</button>
+      </div>
+      <form id="sub-form">
+        <div class="modal-body">
+          <div class="form-field">
+            <label class="form-label" for="sub-email">Alamat Email</label>
+            <input class="input" id="sub-email" type="email" required placeholder="pelanggan@contoh.com">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      A.mountShell({
+        activeId: "newsletter",
+        breadcrumb: "Newsletter"
+      });
+
+      var searchQuery = "";
+      var modal = document.getElementById("sub-modal");
+
+      function render() {
+        var db = A.getDB();
+        var q = searchQuery.toLowerCase();
+        var list = db.subscribers.filter(function (s) {
+          return !q || s.email.toLowerCase().indexOf(q) !== -1;
+        });
+
+        var tbody = document.getElementById("subs-body");
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><h3>Belum ada subscriber</h3><p>Email yang dikirim melalui formulir berlangganan di website akan muncul otomatis di sini.</p></div></td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(function (s) {
+          return (
+            '<tr>' +
+            '  <td class="tabular">' + A.escapeHTML(s.id) + '</td>' +
+            '  <td><div class="item-title">' + A.escapeHTML(s.email) + '</div></td>' +
+            '  <td>' + A.escapeHTML(s.source) + '</td>' +
+            '  <td class="tabular">' + A.escapeHTML(s.subscribedAt) + '</td>' +
+            '  <td><span class="status-label ' + (s.status === 'active' ? 'status-green' : 'status-muted') + '">' + (s.status === 'active' ? 'Aktif' : 'Nonaktif') + '</span></td>' +
+            '  <td class="num-col"><button type="button" class="btn btn-danger btn-sm" data-delete="' + A.escapeHTML(s.id) + '">Hapus</button></td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("add-btn").addEventListener("click", function () { modal.classList.add("is-open"); });
+      document.getElementById("close-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+      document.getElementById("cancel-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+
+      document.getElementById("search-input").addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        render();
+      });
+
+      document.getElementById("subs-body").addEventListener("click", function (e) {
+        var id = e.target.getAttribute("data-delete");
+        if (!id) return;
+        var db = A.getDB();
+        db.subscribers = db.subscribers.filter(function (s) { return s.id !== id; });
+        A.saveDB(db);
+        A.showToast("Subscriber dihapus");
+        render();
+      });
+
+      document.getElementById("sub-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = document.getElementById("sub-email").value.trim().toLowerCase();
+        var db = A.getDB();
+        db.subscribers.unshift({
+          id: "SUB-" + Date.now().toString().slice(-4),
+          email: email,
+          source: "Input Admin",
+          status: "active",
+          subscribedAt: new Date().toISOString().slice(0, 10)
+        });
+        A.saveDB(db);
+        e.target.reset();
+        modal.classList.remove("is-open");
+        A.showToast("Email ditambahkan ke daftar newsletter");
+        render();
+      });
+
+      document.getElementById("export-btn").addEventListener("click", function () {
+        var db = A.getDB();
+        A.exportCSV(
+          "newsletter-toko-emas-mekar.csv",
+          ["ID", "Email", "Sumber", "Tanggal", "Status"],
+          db.subscribers.map(function (s) { return [s.id, s.email, s.source, s.subscribedAt, s.status]; })
+        );
+        A.showToast("File CSV subscriber diunduh");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

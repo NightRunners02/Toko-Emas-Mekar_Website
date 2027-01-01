@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <script>
+    (function () {
+      var AUTH_KEY = "mekar_admin_session_v1";
+      var user = null;
+      try {
+        var raw = localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY);
+        if (raw) user = JSON.parse(raw);
+      } catch (e) {}
+      if (user) {
+        window.location.replace("/admin/dashboard/");
+      } else {
+        window.location.replace("/admin/login/");
+      }
+    })();
+  </script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px;color:#334155;">
+  <p>Mengalihkan ke panel admin Toko Emas Mekar...</p>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tim &amp; Partner — Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-shell"></div>
+
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Tim Kami &amp; Partner Perusahaan</h1>
+        <p class="page-subtitle">Kelola profil tim pengelola website/toko serta daftar logo perusahaan mitra.</p>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary" id="add-team-btn">+ Tambah Anggota Tim</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Anggota Tim Toko Emas Mekar</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Anggota Tim</th>
+              <th>Jabatan / Peran</th>
+              <th>Sosial Media</th>
+              <th class="num-col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="team-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Brand Partner ("Dipercaya oleh Perusahaan")</h2>
+      </div>
+      <div class="panel-body">
+        <div class="grid-3" id="partners-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="team-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Tambah Anggota Tim</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-modal">Tutup</button>
+      </div>
+      <form id="team-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="tm-name">Nama Lengkap</label>
+              <input class="input" id="tm-name" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="tm-role">Peran / Jabatan</label>
+              <input class="input" id="tm-role" required placeholder="Frontend / Craftsmanship">
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="tm-photo">Path Foto</label>
+              <input class="input" id="tm-photo" value="/assets/images/Tim/prasetyo.jpg">
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="tm-ig">URL Instagram</label>
+              <input class="input" id="tm-ig" value="#">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Anggota</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      A.mountShell({
+        activeId: "tim-partner",
+        breadcrumb: "Tim & Partner"
+      });
+
+      var modal = document.getElementById("team-modal");
+
+      function render() {
+        var db = A.getDB();
+        document.getElementById("team-body").innerHTML = db.team.map(function (m) {
+          var igLabel = m.instagram && m.instagram !== "#" ? "Instagram Terhubung" : "Default";
+          return (
+            '<tr>' +
+            '  <td><div class="item-cell">' +
+            '    <img class="item-thumb" src="' + A.escapeHTML(m.photoUrl) + '" alt="' + A.escapeHTML(m.name) + '">' +
+            '    <div class="item-title">' + A.escapeHTML(m.name) + '</div>' +
+            '  </div></td>' +
+            '  <td>' + A.escapeHTML(m.role) + '</td>' +
+            '  <td class="item-meta">' + A.escapeHTML(igLabel) + '</td>' +
+            '  <td class="num-col"><button type="button" class="btn btn-danger btn-sm" data-del-team="' + A.escapeHTML(m.id) + '">Hapus</button></td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        document.getElementById("partners-grid").innerHTML = db.partners.map(function (p) {
+          return (
+            '<div style="border:1px solid var(--border-hairline);border-radius:8px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px">' +
+            '  <div class="item-cell">' +
+            '    <img src="' + A.escapeHTML(p.logoUrl) + '" alt="' + A.escapeHTML(p.name) + '" style="height:36px;width:72px;object-fit:contain">' +
+            '    <span class="item-title">' + A.escapeHTML(p.name) + '</span>' +
+            '  </div>' +
+            '  <span class="status-label ' + (p.active ? 'status-green' : 'status-muted') + '">' + (p.active ? 'Aktif' : 'Nonaktif') + '</span>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("add-team-btn").addEventListener("click", function () { modal.classList.add("is-open"); });
+      document.getElementById("close-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+      document.getElementById("cancel-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+
+      document.getElementById("team-body").addEventListener("click", function (e) {
+        var id = e.target.getAttribute("data-del-team");
+        if (!id) return;
+        var db = A.getDB();
+        db.team = db.team.filter(function (m) { return m.id !== id; });
+        A.saveDB(db);
+        A.showToast("Anggota tim dihapus");
+        render();
+      });
+
+      document.getElementById("team-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var db = A.getDB();
+        db.team.push({
+          id: "TIM-" + Date.now().toString().slice(-4),
+          name: document.getElementById("tm-name").value.trim(),
+          role: document.getElementById("tm-role").value.trim(),
+          photoUrl: document.getElementById("tm-photo").value.trim(),
+          facebook: "#",
+          instagram: document.getElementById("tm-ig").value.trim() || "#",
+          youtube: "#"
+        });
+        A.saveDB(db);
+        e.target.reset();
+        modal.classList.remove("is-open");
+        A.showToast("Anggota tim ditambahkan");
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

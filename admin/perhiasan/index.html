@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Perhiasan — Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-shell"></div>
+
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Katalog Perhiasan</h1>
+        <p class="page-subtitle">Kelola koleksi Cincin, Gelang, dan Anting beserta kadar (8K–24K / Perak 925), berat, stok, dan harga.</p>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-secondary" id="export-btn">Ekspor CSV</button>
+        <button type="button" class="btn btn-primary" id="add-btn">+ Tambah Perhiasan</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div class="toolbar" style="width:100%">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="input" id="search-input" placeholder="Cari nama, SKU, kadar, atau material...">
+          </div>
+          <div class="segmented-control" id="category-filter">
+            <button type="button" class="segment-btn is-active" data-cat="Semua">Semua</button>
+            <button type="button" class="segment-btn" data-cat="Cincin">Cincin</button>
+            <button type="button" class="segment-btn" data-cat="Gelang">Gelang</button>
+            <button type="button" class="segment-btn" data-cat="Anting">Anting</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Perhiasan</th>
+              <th>Kategori &amp; Material</th>
+              <th class="num-col">Berat &amp; Kadar</th>
+              <th class="num-col">Stok</th>
+              <th class="num-col">Harga</th>
+              <th>Status</th>
+              <th class="num-col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="products-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Tambah Perhiasan</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-modal">Tutup</button>
+      </div>
+      <form id="product-form">
+        <div class="modal-body">
+          <input type="hidden" id="prod-editing-id">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="prod-sku">Kode SKU</label>
+              <input class="input" id="prod-sku" required placeholder="MK-CN-003">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="prod-name">Nama Perhiasan</label>
+              <input class="input" id="prod-name" required placeholder="Cincin Permata">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="prod-cat">Kategori</label>
+              <select class="select" id="prod-cat">
+                <option value="Cincin">Cincin</option>
+                <option value="Gelang">Gelang</option>
+                <option value="Anting">Anting</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="prod-material">Material</label>
+              <select class="select" id="prod-material">
+                <option value="Gold">Gold</option>
+                <option value="Perak">Perak</option>
+                <option value="Permata">Permata</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="prod-weight">Berat (Gram)</label>
+              <input class="input" id="prod-weight" type="number" step="0.1" min="0.1" required value="5">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="prod-karat">Kadar</label>
+              <select class="select" id="prod-karat">
+                <option value="8k">8K</option>
+                <option value="10k">10K</option>
+                <option value="16k" selected>16K</option>
+                <option value="18k">18K</option>
+                <option value="22k">22K</option>
+                <option value="24k">24K</option>
+                <option value="925">Perak 925</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="prod-stock">Jumlah Stok</label>
+              <input class="input" id="prod-stock" type="number" min="0" required value="1">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="prod-price">Harga (IDR)</label>
+              <input class="input" id="prod-price" type="number" min="0" step="1000" required value="300000">
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="prod-image">Path Gambar</label>
+              <input class="input" id="prod-image" value="/assets/images/dish/publish1.jpg">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perhiasan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      A.mountShell({
+        activeId: "perhiasan",
+        breadcrumb: "Katalog Perhiasan"
+      });
+
+      var currentCategory = "Semua";
+      var searchQuery = "";
+      var modal = document.getElementById("product-modal");
+      var form = document.getElementById("product-form");
+
+      function render() {
+        var db = A.getDB();
+        var filtered = db.products.filter(function (p) {
+          var matchCat = currentCategory === "Semua" || p.category === currentCategory;
+          var q = searchQuery.toLowerCase();
+          var matchQ = !q ||
+            p.name.toLowerCase().indexOf(q) !== -1 ||
+            p.id.toLowerCase().indexOf(q) !== -1 ||
+            p.karat.toLowerCase().indexOf(q) !== -1 ||
+            p.material.toLowerCase().indexOf(q) !== -1;
+          return matchCat && matchQ;
+        });
+
+        var tbody = document.getElementById("products-body");
+        if (!filtered.length) {
+          tbody.innerHTML =
+            '<tr><td colspan="7"><div class="empty-state">' +
+            '<h3>Tidak ada perhiasan yang cocok</h3>' +
+            '<p>Ubah kata kunci pencarian atau tambahkan model perhiasan baru ke katalog toko.</p>' +
+            '</div></td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (p) {
+          return (
+            '<tr>' +
+            '  <td><div class="item-cell">' +
+            '    <img class="item-thumb" src="' + A.escapeHTML(p.imageUrl || "/assets/images/dish/publish1.jpg") + '" alt="' + A.escapeHTML(p.name) + '">' +
+            '    <div><div class="item-title">' + A.escapeHTML(p.name) + '</div><div class="item-meta tabular">' + A.escapeHTML(p.id) + ' · Rating ' + Number(p.rating || 5).toFixed(1) + '</div></div>' +
+            '  </div></td>' +
+            '  <td>' + A.escapeHTML(p.category) + ' <span class="item-meta">· ' + A.escapeHTML(p.material) + '</span></td>' +
+            '  <td class="num-col tabular">' + A.escapeHTML(p.weightGrams) + ' gr · ' + A.escapeHTML(p.karat) + '</td>' +
+            '  <td class="num-col tabular">' + Number(p.stockQty) + '</td>' +
+            '  <td class="num-col tabular">' + A.formatIDR(p.priceIdr) + '</td>' +
+            '  <td><span class="status-label ' + (p.active ? 'status-green' : 'status-muted') + '">' + (p.active ? 'Tersedia' : 'Arsip') + '</span></td>' +
+            '  <td class="num-col"><div class="row-actions">' +
+            '    <button type="button" class="btn btn-secondary btn-sm" data-edit="' + A.escapeHTML(p.id) + '">Edit</button>' +
+            '    <button type="button" class="btn btn-danger btn-sm" data-delete="' + A.escapeHTML(p.id) + '">Hapus</button>' +
+            '  </div></td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      function openModal(item) {
+        document.getElementById("modal-title").textContent = item ? "Edit Perhiasan" : "Tambah Perhiasan";
+        document.getElementById("prod-editing-id").value = item ? item.id : "";
+        document.getElementById("prod-sku").value = item ? item.id : "MK-" + Date.now().toString().slice(-4);
+        document.getElementById("prod-name").value = item ? item.name : "";
+        document.getElementById("prod-cat").value = item ? item.category : "Cincin";
+        document.getElementById("prod-material").value = item ? item.material : "Gold";
+        document.getElementById("prod-weight").value = item ? item.weightGrams : 5;
+        document.getElementById("prod-karat").value = item ? item.karat : "16k";
+        document.getElementById("prod-stock").value = item ? item.stockQty : 1;
+        document.getElementById("prod-price").value = item ? item.priceIdr : 300000;
+        document.getElementById("prod-image").value = item ? item.imageUrl : "/assets/images/dish/publish1.jpg";
+        modal.classList.add("is-open");
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+      }
+
+      document.getElementById("add-btn").addEventListener("click", function () { openModal(null); });
+      document.getElementById("close-modal").addEventListener("click", closeModal);
+      document.getElementById("cancel-modal").addEventListener("click", closeModal);
+
+      document.getElementById("search-input").addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        render();
+      });
+
+      document.getElementById("category-filter").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        currentCategory = btn.getAttribute("data-cat");
+        document.querySelectorAll("#category-filter .segment-btn").forEach(function (el) {
+          el.classList.toggle("is-active", el === btn);
+        });
+        render();
+      });
+
+      document.getElementById("products-body").addEventListener("click", function (e) {
+        var editId = e.target.getAttribute("data-edit");
+        var delId = e.target.getAttribute("data-delete");
+        var db = A.getDB();
+        if (editId) {
+          var found = db.products.find(function (p) { return p.id === editId; });
+          if (found) openModal(found);
+        } else if (delId) {
+          db.products = db.products.filter(function (p) { return p.id !== delId; });
+          A.saveDB(db);
+          A.showToast("Perhiasan dihapus dari katalog");
+          render();
+        }
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var db = A.getDB();
+        var editingId = document.getElementById("prod-editing-id").value;
+        var payload = {
+          id: document.getElementById("prod-sku").value.trim(),
+          name: document.getElementById("prod-name").value.trim(),
+          category: document.getElementById("prod-cat").value,
+          material: document.getElementById("prod-material").value,
+          weightGrams: Number(document.getElementById("prod-weight").value),
+          karat: document.getElementById("prod-karat").value,
+          stockQty: Number(document.getElementById("prod-stock").value),
+          priceIdr: Number(document.getElementById("prod-price").value),
+          rating: 5.0,
+          imageUrl: document.getElementById("prod-image").value.trim() || "/assets/images/dish/publish1.jpg",
+          active: true
+        };
+        if (editingId) {
+          db.products = db.products.map(function (p) { return p.id === editingId ? Object.assign({}, p, payload) : p; });
+          A.showToast("Perubahan perhiasan disimpan");
+        } else {
+          db.products.unshift(payload);
+          A.showToast("Perhiasan baru ditambahkan");
+        }
+        A.saveDB(db);
+        closeModal();
+        render();
+      });
+
+      document.getElementById("export-btn").addEventListener("click", function () {
+        var db = A.getDB();
+        A.exportCSV(
+          "katalog-perhiasan-mekar.csv",
+          ["SKU", "Nama", "Kategori", "Material", "Berat_Gram", "Kadar", "Stok", "Harga_IDR"],
+          db.products.map(function (p) {
+            return [p.id, p.name, p.category, p.material, p.weightGrams, p.karat, p.stockQty, p.priceIdr];
+          })
+        );
+        A.showToast("File CSV katalog diunduh");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

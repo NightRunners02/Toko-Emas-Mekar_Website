@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan Toko — Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-shell"></div>
+
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Pengaturan Toko &amp; Lokasi</h1>
+        <p class="page-subtitle">Perbarui identitas toko, jam operasional WITA, kontak WhatsApp &amp; Instagram, standar kadar emas/perak, serta cadangan data.</p>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-secondary" id="backup-btn">Unduh Backup JSON</button>
+        <button type="button" class="btn btn-danger" id="reset-btn">Reset Data Bawaan</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Profil &amp; Kontak Toko</h2>
+      </div>
+      <form class="panel-body" id="settings-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="st-name">Nama Toko</label>
+            <input class="input" id="st-name" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="st-tagline">Tagline Katalog</label>
+            <input class="input" id="st-tagline" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="st-phone">Nomor Telepon / WhatsApp</label>
+            <input class="input" id="st-phone" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="st-ig">Handle Instagram</label>
+            <input class="input" id="st-ig" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="st-hours-id">Jam Buka (Indonesia)</label>
+            <input class="input" id="st-hours-id" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="st-hours-en">Jam Buka (English)</label>
+            <input class="input" id="st-hours-en" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="st-karats">Standar Kadar Emas</label>
+            <input class="input" id="st-karats" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="st-silver">Standar Kadar Perak</label>
+            <input class="input" id="st-silver" required>
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="st-featured">Produk Unggulan Banner</label>
+            <input class="input" id="st-featured" required>
+          </div>
+        </div>
+        <div style="margin-top:20px;display:flex;justify-content:flex-end">
+          <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Integrasi Database Supabase &amp; Lokasi</h2>
+        <span class="item-meta">Skema siap pakai tersedia di /database/supabase_schema.sql</span>
+      </div>
+      <div class="panel-body">
+        <div class="grid-2" style="align-items:center">
+          <div>
+            <p style="margin:0 0 12px;color:var(--text-secondary)">Gunakan file <strong>database/supabase_schema.sql</strong> di Supabase SQL Editor untuk membuat 12 tabel terstruktur lengkap beserta Row Level Security (RLS) dan data awal Toko Emas Mekar.</p>
+            <a href="/database/supabase_schema.sql" download="supabase_schema.sql" class="btn btn-secondary btn-sm">Unduh supabase_schema.sql</a>
+          </div>
+          <div>
+            <img id="maps-preview" src="/assets/images/bt1.png" alt="Pratinjau Lokasi Toko Emas Mekar" style="width:100%;height:180px;object-fit:cover;border-radius:8px;border:1px solid var(--border-hairline)">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      A.mountShell({
+        activeId: "pengaturan",
+        breadcrumb: "Pengaturan Toko"
+      });
+
+      function fillForm() {
+        var s = A.getDB().settings;
+        document.getElementById("st-name").value = s.storeName;
+        document.getElementById("st-tagline").value = s.tagline;
+        document.getElementById("st-phone").value = s.phone;
+        document.getElementById("st-ig").value = s.instagramHandle;
+        document.getElementById("st-hours-id").value = s.openingHoursId;
+        document.getElementById("st-hours-en").value = s.openingHoursEn;
+        document.getElementById("st-karats").value = s.goldKarats;
+        document.getElementById("st-silver").value = s.silverPurity;
+        document.getElementById("st-featured").value = s.featuredHighlight;
+      }
+
+      document.getElementById("settings-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var db = A.getDB();
+        db.settings = Object.assign({}, db.settings, {
+          storeName: document.getElementById("st-name").value.trim(),
+          tagline: document.getElementById("st-tagline").value.trim(),
+          phone: document.getElementById("st-phone").value.trim(),
+          instagramHandle: document.getElementById("st-ig").value.trim(),
+          openingHoursId: document.getElementById("st-hours-id").value.trim(),
+          openingHoursEn: document.getElementById("st-hours-en").value.trim(),
+          goldKarats: document.getElementById("st-karats").value.trim(),
+          silverPurity: document.getElementById("st-silver").value.trim(),
+          featuredHighlight: document.getElementById("st-featured").value.trim()
+        });
+        A.saveDB(db);
+        A.showToast("Pengaturan toko disimpan");
+      });
+
+      document.getElementById("backup-btn").addEventListener("click", function () {
+        var db = A.getDB();
+        A.downloadFile("backup-toko-emas-mekar.json", JSON.stringify(db, null, 2), "application/json");
+        A.showToast("Backup JSON berhasil diunduh");
+      });
+
+      document.getElementById("reset-btn").addEventListener("click", function () {
+        A.resetDB();
+        fillForm();
+        A.showToast("Data demo dikembalikan ke pengaturan awal");
+      });
+
+      fillForm();
+    })();
+  </script>
+</body>
+</html>

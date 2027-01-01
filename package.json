@@ -1,0 +1,16 @@
+{
+  "name": "toko-emas-mekar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Toko Emas Mekar jewelry store website showcasing gold and silver collections, custom jewelry, cleaning services, store location, and contact details.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check assets/js/main.js && node --check admin/shared/admin-app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

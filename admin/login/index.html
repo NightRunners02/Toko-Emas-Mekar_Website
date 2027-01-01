@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Toko Emas Mekar</title>
+  <meta name="description" content="Halaman login khusus pengelola dan staf Toko Emas Mekar.">
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png" sizes="192x192">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+  <style>
+    body {
+      background-color: #f1f5f9;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-top-bar {
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    .brand-logo-wrap img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .login-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+      padding: 32px 30px;
+      position: relative;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #fef3c7;
+      color: #b45309;
+      margin-bottom: 14px;
+      border: 1px solid #fde68a;
+    }
+
+    .login-badge svg {
+      width: 28px;
+      height: 28px;
+      stroke-width: 1.9;
+    }
+
+    .login-title {
+      margin: 0 0 6px;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .login-subtitle {
+      margin: 0;
+      font-size: 13.5px;
+      color: #64748b;
+    }
+
+    .alert-box {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .alert-success {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+    }
+
+    .password-input-wrap {
+      position: relative;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #64748b;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .password-toggle-btn:hover {
+      color: #0f172a;
+    }
+
+    .demo-helper-box {
+      margin-top: 22px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .demo-helper-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .demo-fill-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #b45309;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .demo-fill-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .login-footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .already-logged-box {
+      display: none;
+      text-align: center;
+      padding: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="login-top-bar">
+    <a href="/" class="brand-logo-wrap">
+      <img src="/assets/images/MEKAR JEWRLY 2-01.png" alt="Logo Toko Emas Mekar">
+      <span>Toko Emas Mekar</span>
+    </a>
+    <a href="/" class="btn btn-secondary btn-sm" style="display:inline-flex;align-items:center;gap:6px;">
+      <i class="uil uil-arrow-left"></i>
+      <span>Kembali ke Website</span>
+    </a>
+  </header>
+
+  <main class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h1 class="login-title">Login Admin</h1>
+        <p class="login-subtitle">Masuk untuk mengelola katalog perhiasan, pesanan masuk, dan layanan toko.</p>
+      </div>
+
+      <div class="alert-box alert-error" id="login-error"></div>
+      <div class="alert-box alert-success" id="login-success"></div>
+
+      <!-- State: Already Logged In -->
+      <div class="already-logged-box" id="already-logged-box">
+        <p style="margin:0 0 14px;color:#334155;">
+          Anda saat ini sudah masuk sebagai <strong id="logged-user-name">Admin</strong>.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="/admin/dashboard/" class="btn btn-primary" id="continue-dashboard-btn">Lanjut ke Dashboard</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="relogin-btn">Ganti / Keluar Akun</button>
+        </div>
+      </div>
+
+      <!-- State: Login Form -->
+      <form id="login-form">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="form-field">
+            <label class="form-label" for="login-email">Email Administrator</label>
+            <input class="input" type="email" id="login-email" required placeholder="admin@tokomekaremas.com" autocomplete="email">
+          </div>
+
+          <div class="form-field">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <label class="form-label" for="login-password">Kata Sandi</label>
+              <a href="javascript:void(0)" id="forgot-password-link" style="font-size:12px;color:#b45309;font-weight:500;">Bantuan Akses</a>
+            </div>
+            <div class="password-input-wrap">
+              <input class="input" type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" style="padding-right:38px;">
+              <button type="button" class="password-toggle-btn" id="toggle-password" aria-label="Lihat kata sandi">
+                <i class="uil uil-eye" id="eye-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#475569;">
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+              <input type="checkbox" id="login-remember" checked style="accent-color:#b45309;">
+              <span>Ingat saya di perangkat ini</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="login-submit-btn" style="height:44px;font-size:14.5px;margin-top:4px;">
+            <span>Masuk ke Panel Admin</span>
+          </button>
+        </div>
+
+        <div class="demo-helper-box">
+          <div class="demo-helper-head">
+            <span>Akun Administrator Bawaan</span>
+            <button type="button" class="demo-fill-btn" id="demo-fill-btn">Gunakan Akun</button>
+          </div>
+          <div style="line-height:1.6;font-family:'JetBrains Mono', monospace;font-size:12px;">
+            Email: <strong style="color:#0f172a;">admin@tokomekaremas.com</strong><br>
+            Sandi: <strong style="color:#0f172a;">admin123</strong>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="login-footer">
+    <span>Toko Emas Mekar &copy; 2024 · Sistem Pengelolaan Toko Perhiasan</span>
+  </footer>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      var form = document.getElementById("login-form");
+      var emailInput = document.getElementById("login-email");
+      var passwordInput = document.getElementById("login-password");
+      var rememberInput = document.getElementById("login-remember");
+      var toggleBtn = document.getElementById("toggle-password");
+      var eyeIcon = document.getElementById("eye-icon");
+      var errorBox = document.getElementById("login-error");
+      var successBox = document.getElementById("login-success");
+      var demoBtn = document.getElementById("demo-fill-btn");
+      var submitBtn = document.getElementById("login-submit-btn");
+
+      var alreadyBox = document.getElementById("already-logged-box");
+      var loggedUserName = document.getElementById("logged-user-name");
+      var reloginBtn = document.getElementById("relogin-btn");
+      var continueBtn = document.getElementById("continue-dashboard-btn");
+
+      // Check current login state
+      var currentUser = A.getAuthUser();
+      var urlParams = new URLSearchParams(window.location.search);
+      var redirectTarget = urlParams.get("redirect") || "/admin/dashboard/";
+
+      if (currentUser) {
+        form.style.display = "none";
+        alreadyBox.style.display = "block";
+        loggedUserName.textContent = currentUser.name + " (" + currentUser.email + ")";
+        continueBtn.href = redirectTarget;
+      }
+
+      reloginBtn.addEventListener("click", function () {
+        A.clearAuthUser();
+        alreadyBox.style.display = "none";
+        form.style.display = "block";
+        emailInput.focus();
+      });
+
+      // Show/Hide password toggle
+      toggleBtn.addEventListener("click", function () {
+        var isText = passwordInput.type === "text";
+        passwordInput.type = isText ? "password" : "text";
+        eyeIcon.className = isText ? "uil uil-eye" : "uil uil-eye-slash";
+      });
+
+      // Auto-fill demo credentials
+      demoBtn.addEventListener("click", function () {
+        emailInput.value = "admin@tokomekaremas.com";
+        passwordInput.value = "admin123";
+        hideAlerts();
+        A.showToast("Akun admin demo diterapkan");
+      });
+
+      document.getElementById("forgot-password-link").addEventListener("click", function () {
+        alert("Untuk reset kata sandi, hubungi super admin atau gunakan akun bawaan:\nEmail: admin@tokomekaremas.com\nSandi: admin123");
+      });
+
+      function showError(msg) {
+        successBox.style.display = "none";
+        errorBox.textContent = msg;
+        errorBox.style.display = "flex";
+      }
+
+      function showSuccess(msg) {
+        errorBox.style.display = "none";
+        successBox.textContent = msg;
+        successBox.style.display = "flex";
+      }
+
+      function hideAlerts() {
+        errorBox.style.display = "none";
+        successBox.style.display = "none";
+      }
+
+      // Handle submit
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        hideAlerts();
+
+        var email = emailInput.value.trim().toLowerCase();
+        var password = passwordInput.value;
+        var remember = rememberInput.checked;
+
+        if (!email || !password) {
+          showError("Mohon masukkan email dan kata sandi.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Memverifikasi...</span>';
+
+        setTimeout(function () {
+          var result = A.login(email, password, remember);
+          if (result.success) {
+            showSuccess("Login berhasil! Mengalihkan ke dashboard...");
+            setTimeout(function () {
+              window.location.href = redirectTarget;
+            }, 600);
+          } else {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Masuk ke Panel Admin</span>';
+            showError(result.message || "Email atau kata sandi tidak sesuai.");
+          }
+        }, 400);
+      });
+    })();
+  </script>
+</body>
+</html>

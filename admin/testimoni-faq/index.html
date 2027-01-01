@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimoni &amp; FAQ — Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-shell"></div>
+
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Testimoni Pelanggan &amp; FAQ</h1>
+        <p class="page-subtitle">Kelola ulasan pelanggan ("Apa Kata Mereka") serta daftar pertanyaan yang sering diajukan.</p>
+      </div>
+      <div class="segmented-control" id="tab-switch">
+        <button type="button" class="segment-btn is-active" data-tab="testimonials">Testimoni</button>
+        <button type="button" class="segment-btn" data-tab="faqs">FAQ</button>
+      </div>
+    </div>
+
+    <section class="panel" id="panel-testimonials">
+      <div class="panel-header">
+        <h2 class="panel-title">Daftar Testimoni Pelanggan</h2>
+        <button type="button" class="btn btn-primary btn-sm" id="add-tst-btn">+ Tambah Testimoni</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pelanggan</th>
+              <th>Ulasan</th>
+              <th class="num-col">Rating</th>
+              <th class="num-col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="testimonials-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-faqs" style="display:none">
+      <div class="panel-header">
+        <h2 class="panel-title">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+        <button type="button" class="btn btn-primary btn-sm" id="add-faq-btn">+ Tambah FAQ</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pertanyaan</th>
+              <th>Jawaban</th>
+              <th class="num-col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="faqs-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="tst-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="tst-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="tst-modal-title">Tambah Testimoni</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-tst">Tutup</button>
+      </div>
+      <form id="tst-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="tst-name">Nama Pelanggan</label>
+              <input class="input" id="tst-name" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="tst-rating">Skor Rating (%)</label>
+              <input class="input" id="tst-rating" type="number" min="20" max="100" value="100" required>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="tst-quote">Kutipan Ulasan</label>
+              <textarea class="textarea" id="tst-quote" rows="3" required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-tst">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Testimoni</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="faq-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="faq-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="faq-modal-title">Tambah FAQ</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-faq">Tutup</button>
+      </div>
+      <form id="faq-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label class="form-label" for="faq-question">Pertanyaan</label>
+              <input class="input" id="faq-question" required>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="faq-answer">Jawaban</label>
+              <textarea class="textarea" id="faq-answer" rows="3" required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-faq">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan FAQ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      A.mountShell({
+        activeId: "testimoni-faq",
+        breadcrumb: "Testimoni & FAQ"
+      });
+
+      var tstModal = document.getElementById("tst-modal");
+      var faqModal = document.getElementById("faq-modal");
+
+      function render() {
+        var db = A.getDB();
+        document.getElementById("testimonials-body").innerHTML = db.testimonials.map(function (t) {
+          return (
+            '<tr>' +
+            '  <td><div class="item-title">' + A.escapeHTML(t.customerName) + '</div></td>' +
+            '  <td>' + A.escapeHTML(t.quote) + '</td>' +
+            '  <td class="num-col tabular">' + Number(t.ratingPercent) + '%</td>' +
+            '  <td class="num-col"><button type="button" class="btn btn-danger btn-sm" data-del-tst="' + A.escapeHTML(t.id) + '">Hapus</button></td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        document.getElementById("faqs-body").innerHTML = db.faqs.map(function (f) {
+          return (
+            '<tr>' +
+            '  <td><div class="item-title">' + A.escapeHTML(f.question) + '</div></td>' +
+            '  <td>' + A.escapeHTML(f.answer) + '</td>' +
+            '  <td class="num-col"><button type="button" class="btn btn-danger btn-sm" data-del-faq="' + A.escapeHTML(f.id) + '">Hapus</button></td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("tab-switch").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-tab]");
+        if (!btn) return;
+        var tab = btn.getAttribute("data-tab");
+        document.querySelectorAll("#tab-switch .segment-btn").forEach(function (el) {
+          el.classList.toggle("is-active", el === btn);
+        });
+        document.getElementById("panel-testimonials").style.display = tab === "testimonials" ? "block" : "none";
+        document.getElementById("panel-faqs").style.display = tab === "faqs" ? "block" : "none";
+      });
+
+      document.getElementById("add-tst-btn").addEventListener("click", function () { tstModal.classList.add("is-open"); });
+      document.getElementById("close-tst").addEventListener("click", function () { tstModal.classList.remove("is-open"); });
+      document.getElementById("cancel-tst").addEventListener("click", function () { tstModal.classList.remove("is-open"); });
+
+      document.getElementById("add-faq-btn").addEventListener("click", function () { faqModal.classList.add("is-open"); });
+      document.getElementById("close-faq").addEventListener("click", function () { faqModal.classList.remove("is-open"); });
+      document.getElementById("cancel-faq").addEventListener("click", function () { faqModal.classList.remove("is-open"); });
+
+      document.getElementById("testimonials-body").addEventListener("click", function (e) {
+        var id = e.target.getAttribute("data-del-tst");
+        if (!id) return;
+        var db = A.getDB();
+        db.testimonials = db.testimonials.filter(function (t) { return t.id !== id; });
+        A.saveDB(db);
+        A.showToast("Testimoni dihapus");
+        render();
+      });
+
+      document.getElementById("faqs-body").addEventListener("click", function (e) {
+        var id = e.target.getAttribute("data-del-faq");
+        if (!id) return;
+        var db = A.getDB();
+        db.faqs = db.faqs.filter(function (f) { return f.id !== id; });
+        A.saveDB(db);
+        A.showToast("FAQ dihapus");
+        render();
+      });
+
+      document.getElementById("tst-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var db = A.getDB();
+        db.testimonials.unshift({
+          id: "TST-" + Date.now().toString().slice(-4),
+          customerName: document.getElementById("tst-name").value.trim(),
+          ratingPercent: Number(document.getElementById("tst-rating").value),
+          quote: document.getElementById("tst-quote").value.trim(),
+          published: true
+        });
+        A.saveDB(db);
+        e.target.reset();
+        tstModal.classList.remove("is-open");
+        A.showToast("Testimoni ditambahkan");
+        render();
+      });
+
+      document.getElementById("faq-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var db = A.getDB();
+        db.faqs.push({
+          id: "FAQ-" + Date.now().toString().slice(-4),
+          question: document.getElementById("faq-question").value.trim(),
+          answer: document.getElementById("faq-answer").value.trim(),
+          published: true
+        });
+        A.saveDB(db);
+        e.target.reset();
+        faqModal.classList.remove("is-open");
+        A.showToast("FAQ ditambahkan");
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

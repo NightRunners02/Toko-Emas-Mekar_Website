@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jasa Custom &amp; Cuci — Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-shell"></div>
+
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Jasa Custom &amp; Jasa Cuci</h1>
+        <p class="page-subtitle">Atur tarif dasar, estimasi pengerjaan, dan deskripsi layanan Jasa Custom, Jasa Cuci, Pemolesan, serta Chrome.</p>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary" id="add-btn">+ Tambah Layanan</button>
+      </div>
+    </div>
+
+    <div class="grid-2" id="services-grid"></div>
+  </div>
+
+  <div class="modal-backdrop" id="service-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Edit Layanan</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-modal">Tutup</button>
+      </div>
+      <form id="service-form">
+        <div class="modal-body">
+          <input type="hidden" id="srv-editing-id">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="srv-title">Nama Layanan</label>
+              <input class="input" id="srv-title" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="srv-duration">Estimasi Pengerjaan</label>
+              <input class="input" id="srv-duration" required placeholder="3 - 7 Hari Kerja">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="srv-price">Tarif Dasar (IDR)</label>
+              <input class="input" id="srv-price" type="number" min="0" step="5000" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="srv-image">Path Foto Layanan</label>
+              <input class="input" id="srv-image" value="/assets/images/Jasa/custom.jpg">
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="srv-summary">Deskripsi Layanan</label>
+              <textarea class="textarea" id="srv-summary" rows="4" required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Layanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      A.mountShell({
+        activeId: "layanan",
+        breadcrumb: "Jasa Custom & Cuci"
+      });
+
+      var modal = document.getElementById("service-modal");
+
+      function render() {
+        var db = A.getDB();
+        var grid = document.getElementById("services-grid");
+        grid.innerHTML = db.services.map(function (srv) {
+          return (
+            '<article class="panel">' +
+            '  <div class="panel-header">' +
+            '    <div>' +
+            '      <h2 class="panel-title">' + A.escapeHTML(srv.title) + '</h2>' +
+            '      <div class="item-meta">Estimasi: ' + A.escapeHTML(srv.duration) + ' · <span class="tabular">' + A.formatIDR(srv.basePriceIdr) + '</span></div>' +
+            '    </div>' +
+            '    <span class="status-label ' + (srv.active ? 'status-green' : 'status-muted') + '">' + (srv.active ? 'Aktif' : 'Nonaktif') + '</span>' +
+            '  </div>' +
+            '  <div class="panel-body" style="display:flex;flex-direction:column;gap:14px">' +
+            '    <img src="' + A.escapeHTML(srv.imageUrl) + '" alt="' + A.escapeHTML(srv.title) + '" style="width:100%;height:180px;object-fit:cover;border-radius:8px;border:1px solid var(--border-hairline)">' +
+            '    <p style="margin:0;color:var(--text-secondary)">' + A.escapeHTML(srv.summary) + '</p>' +
+            '    <div class="row-actions">' +
+            '      <button type="button" class="btn btn-secondary btn-sm" data-edit="' + A.escapeHTML(srv.id) + '">Edit</button>' +
+            '      <button type="button" class="btn btn-secondary btn-sm" data-toggle="' + A.escapeHTML(srv.id) + '">' + (srv.active ? 'Nonaktifkan' : 'Aktifkan') + '</button>' +
+            '    </div>' +
+            '  </div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function openModal(srv) {
+        document.getElementById("modal-title").textContent = srv ? "Edit Layanan" : "Tambah Layanan";
+        document.getElementById("srv-editing-id").value = srv ? srv.id : "";
+        document.getElementById("srv-title").value = srv ? srv.title : "";
+        document.getElementById("srv-duration").value = srv ? srv.duration : "1 - 2 Hari";
+        document.getElementById("srv-price").value = srv ? srv.basePriceIdr : 100000;
+        document.getElementById("srv-image").value = srv ? srv.imageUrl : "/assets/images/Jasa/custom.jpg";
+        document.getElementById("srv-summary").value = srv ? srv.summary : "";
+        modal.classList.add("is-open");
+      }
+
+      document.getElementById("add-btn").addEventListener("click", function () { openModal(null); });
+      document.getElementById("close-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+      document.getElementById("cancel-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+
+      document.getElementById("services-grid").addEventListener("click", function (e) {
+        var editId = e.target.getAttribute("data-edit");
+        var toggleId = e.target.getAttribute("data-toggle");
+        var db = A.getDB();
+        if (editId) {
+          var found = db.services.find(function (s) { return s.id === editId; });
+          if (found) openModal(found);
+        } else if (toggleId) {
+          db.services = db.services.map(function (s) {
+            return s.id === toggleId ? Object.assign({}, s, { active: !s.active }) : s;
+          });
+          A.saveDB(db);
+          A.showToast("Status layanan diperbarui");
+          render();
+        }
+      });
+
+      document.getElementById("service-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var db = A.getDB();
+        var editingId = document.getElementById("srv-editing-id").value;
+        var payload = {
+          id: editingId || "SRV-" + Date.now().toString().slice(-4),
+          title: document.getElementById("srv-title").value.trim(),
+          duration: document.getElementById("srv-duration").value.trim(),
+          basePriceIdr: Number(document.getElementById("srv-price").value),
+          imageUrl: document.getElementById("srv-image").value.trim(),
+          summary: document.getElementById("srv-summary").value.trim(),
+          active: true
+        };
+        if (editingId) {
+          db.services = db.services.map(function (s) { return s.id === editingId ? Object.assign({}, s, payload) : s; });
+        } else {
+          db.services.push(payload);
+        }
+        A.saveDB(db);
+        modal.classList.remove("is-open");
+        A.showToast("Data layanan disimpan");
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

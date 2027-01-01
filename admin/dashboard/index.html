@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-shell"></div>
+
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Ringkasan Toko Emas Mekar</h1>
+        <p class="page-subtitle">Pantau katalog perhiasan, pesanan pelanggan, layanan custom &amp; cuci, serta konten website.</p>
+      </div>
+      <div class="row-actions">
+        <a href="/admin/perhiasan/" class="btn btn-primary">+ Tambah Perhiasan</a>
+      </div>
+    </div>
+
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Pesanan Terbaru</h2>
+          <a href="/admin/pesanan/" class="btn btn-secondary btn-sm">Kelola Pesanan</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Pelanggan</th>
+                <th>Tipe</th>
+                <th class="num-col">Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-orders-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Distribusi Katalog &amp; Kadar</h2>
+          <a href="/admin/perhiasan/" class="btn btn-secondary btn-sm">Lihat Katalog</a>
+        </div>
+        <div class="panel-body">
+          <div class="bar-list" id="category-bars"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Layanan Aktif</h2>
+          <a href="/admin/layanan/" class="btn btn-secondary btn-sm">Kelola Jasa</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Layanan</th>
+                <th>Estimasi</th>
+                <th class="num-col">Tarif Dasar</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="services-summary-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Publikasi &amp; Ulasan Terbaru</h2>
+          <a href="/admin/blog/" class="btn btn-secondary btn-sm">Kelola Konten</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Judul Publikasi</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="blogs-summary-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      A.mountShell({
+        activeId: "dashboard",
+        breadcrumb: "Dashboard",
+        headerActionHtml: '<a href="/admin/pesanan/" class="btn btn-primary btn-sm">Pesanan Masuk</a>'
+      });
+
+      var db = A.getDB();
+      var totalStock = db.products.reduce(function (s, p) { return s + (Number(p.stockQty) || 0); }, 0);
+      var totalRevenue = db.orders
+        .filter(function (o) { return o.status !== "cancelled"; })
+        .reduce(function (s, o) { return s + (Number(o.totalIdr) || 0); }, 0);
+      var pendingOrders = db.orders.filter(function (o) { return o.status === "pending" || o.status === "processing"; }).length;
+      var activeSubs = db.subscribers.filter(function (s) { return s.status === "active"; }).length;
+
+      document.getElementById("kpi-grid").innerHTML = [
+        {
+          label: "Koleksi Perhiasan",
+          value: db.products.length + " Model",
+          meta: totalStock + " unit stok tersedia"
+        },
+        {
+          label: "Pesanan Aktif",
+          value: pendingOrders + " Pesanan",
+          meta: db.orders.length + " total riwayat transaksi"
+        },
+        {
+          label: "Nilai Transaksi",
+          value: A.formatIDR(totalRevenue),
+          meta: "Katalog, grosir, custom & cuci"
+        },
+        {
+          label: "Subscriber Newsletter",
+          value: activeSubs + " Email",
+          meta: db.testimonials.length + " ulasan · " + db.faqs.length + " FAQ aktif"
+        }
+      ].map(function (kpi) {
+        return (
+          '<article class="panel kpi-card">' +
+          '  <div class="kpi-label">' + A.escapeHTML(kpi.label) + '</div>' +
+          '  <div class="kpi-value tabular">' + A.escapeHTML(kpi.value) + '</div>' +
+          '  <div class="kpi-meta">' + A.escapeHTML(kpi.meta) + '</div>' +
+          '</article>'
+        );
+      }).join("");
+
+      var statusMap = {
+        pending: { text: "Menunggu", cls: "status-amber" },
+        processing: { text: "Diproses", cls: "status-amber" },
+        completed: { text: "Selesai", cls: "status-green" },
+        cancelled: { text: "Dibatalkan", cls: "status-red" }
+      };
+
+      var ordersBody = document.getElementById("recent-orders-body");
+      if (!db.orders.length) {
+        ordersBody.innerHTML = '<tr><td colspan="5" class="item-meta">Belum ada pesanan masuk.</td></tr>';
+      } else {
+        ordersBody.innerHTML = db.orders.slice(0, 5).map(function (o) {
+          var st = statusMap[o.status] || { text: o.status, cls: "status-muted" };
+          return (
+            '<tr>' +
+            '  <td class="tabular">' + A.escapeHTML(o.id) + '</td>' +
+            '  <td><div class="item-title">' + A.escapeHTML(o.customerName) + '</div><div class="item-meta">' + A.escapeHTML(o.createdAt) + '</div></td>' +
+            '  <td>' + A.escapeHTML(o.type) + '</td>' +
+            '  <td class="num-col tabular">' + A.formatIDR(o.totalIdr) + '</td>' +
+            '  <td><span class="status-label ' + st.cls + '">' + st.text + '</span></td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      var categories = ["Cincin", "Gelang", "Anting"];
+      var maxCat = Math.max(1, db.products.length);
+      document.getElementById("category-bars").innerHTML = categories.map(function (cat) {
+        var items = db.products.filter(function (p) { return p.category === cat; });
+        var pct = Math.round((items.length / maxCat) * 100);
+        var karats = items.map(function (i) { return i.karat; }).join(" · ") || "-";
+        return (
+          '<div class="bar-row">' +
+          '  <div class="bar-row-head">' +
+          '    <span><strong>' + A.escapeHTML(cat) + '</strong> <span class="item-meta">(' + A.escapeHTML(karats) + ')</span></span>' +
+          '    <span class="tabular">' + items.length + ' model</span>' +
+          '  </div>' +
+          '  <div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("services-summary-body").innerHTML = db.services.map(function (srv) {
+        return (
+          '<tr>' +
+          '  <td><div class="item-title">' + A.escapeHTML(srv.title) + '</div></td>' +
+          '  <td>' + A.escapeHTML(srv.duration) + '</td>' +
+          '  <td class="num-col tabular">' + A.formatIDR(srv.basePriceIdr) + '</td>' +
+          '  <td><span class="status-label ' + (srv.active ? 'status-green' : 'status-muted') + '">' + (srv.active ? 'Aktif' : 'Nonaktif') + '</span></td>' +
+          '</tr>'
+        );
+      }).join("");
+
+      document.getElementById("blogs-summary-body").innerHTML = db.blogs.map(function (b) {
+        return (
+          '<tr>' +
+          '  <td><div class="item-title">' + A.escapeHTML(b.title) + '</div></td>' +
+          '  <td class="tabular">' + A.escapeHTML(b.publishedDate) + '</td>' +
+          '  <td><span class="status-label ' + (b.published ? 'status-green' : 'status-muted') + '">' + (b.published ? 'Terbit' : 'Draf') + '</span></td>' +
+          '</tr>'
+        );
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

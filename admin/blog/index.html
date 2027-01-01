@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog &amp; Publikasi — Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-shell"></div>
+
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Blog &amp; Publikasi Terbaru</h1>
+        <p class="page-subtitle">Kelola artikel inspirasi perhiasan, peluncuran koleksi terbatas, dan tips perawatan emas.</p>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary" id="add-btn">+ Tulis Publikasi</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Publikasi</th>
+              <th>Ringkasan</th>
+              <th>Tanggal Terbit</th>
+              <th>Status</th>
+              <th class="num-col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="blogs-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="blog-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Tambah Publikasi</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-modal">Tutup</button>
+      </div>
+      <form id="blog-form">
+        <div class="modal-body">
+          <input type="hidden" id="blg-editing-id">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label class="form-label" for="blg-title">Judul Artikel</label>
+              <input class="input" id="blg-title" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="blg-date">Tanggal Publikasi</label>
+              <input class="input" id="blg-date" type="date" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="blg-image">Path Thumbnail</label>
+              <input class="input" id="blg-image" value="/assets/images/blog/publish1.jpg">
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="blg-excerpt">Ringkasan Artikel</label>
+              <textarea class="textarea" id="blg-excerpt" rows="4" required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Publikasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      A.mountShell({
+        activeId: "blog",
+        breadcrumb: "Blog & Publikasi"
+      });
+
+      var modal = document.getElementById("blog-modal");
+
+      function render() {
+        var db = A.getDB();
+        var tbody = document.getElementById("blogs-body");
+        if (!db.blogs.length) {
+          tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><h3>Belum ada artikel blog</h3><p>Tambahkan publikasi baru untuk ditampilkan di section Blog Kami.</p></div></td></tr>';
+          return;
+        }
+        tbody.innerHTML = db.blogs.map(function (b) {
+          return (
+            '<tr>' +
+            '  <td><div class="item-cell">' +
+            '    <img class="item-thumb" src="' + A.escapeHTML(b.imageUrl) + '" alt="' + A.escapeHTML(b.title) + '">' +
+            '    <div class="item-title">' + A.escapeHTML(b.title) + '</div>' +
+            '  </div></td>' +
+            '  <td style="max-width:420px">' + A.escapeHTML(b.excerpt) + '</td>' +
+            '  <td class="tabular">' + A.escapeHTML(b.publishedDate) + '</td>' +
+            '  <td><span class="status-label ' + (b.published ? 'status-green' : 'status-muted') + '">' + (b.published ? 'Terbit' : 'Draf') + '</span></td>' +
+            '  <td class="num-col"><div class="row-actions">' +
+            '    <button type="button" class="btn btn-secondary btn-sm" data-edit="' + A.escapeHTML(b.id) + '">Edit</button>' +
+            '    <button type="button" class="btn btn-danger btn-sm" data-delete="' + A.escapeHTML(b.id) + '">Hapus</button>' +
+            '  </div></td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      function openModal(item) {
+        document.getElementById("modal-title").textContent = item ? "Edit Publikasi" : "Tambah Publikasi";
+        document.getElementById("blg-editing-id").value = item ? item.id : "";
+        document.getElementById("blg-title").value = item ? item.title : "";
+        document.getElementById("blg-date").value = item ? item.publishedDate : new Date().toISOString().slice(0, 10);
+        document.getElementById("blg-image").value = item ? item.imageUrl : "/assets/images/blog/publish1.jpg";
+        document.getElementById("blg-excerpt").value = item ? item.excerpt : "";
+        modal.classList.add("is-open");
+      }
+
+      document.getElementById("add-btn").addEventListener("click", function () { openModal(null); });
+      document.getElementById("close-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+      document.getElementById("cancel-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+
+      document.getElementById("blogs-body").addEventListener("click", function (e) {
+        var editId = e.target.getAttribute("data-edit");
+        var delId = e.target.getAttribute("data-delete");
+        var db = A.getDB();
+        if (editId) {
+          var found = db.blogs.find(function (b) { return b.id === editId; });
+          if (found) openModal(found);
+        } else if (delId) {
+          db.blogs = db.blogs.filter(function (b) { return b.id !== delId; });
+          A.saveDB(db);
+          A.showToast("Publikasi dihapus");
+          render();
+        }
+      });
+
+      document.getElementById("blog-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var db = A.getDB();
+        var editingId = document.getElementById("blg-editing-id").value;
+        var payload = {
+          id: editingId || "BLG-" + Date.now().toString().slice(-4),
+          title: document.getElementById("blg-title").value.trim(),
+          publishedDate: document.getElementById("blg-date").value,
+          imageUrl: document.getElementById("blg-image").value.trim(),
+          excerpt: document.getElementById("blg-excerpt").value.trim(),
+          published: true
+        };
+        if (editingId) {
+          db.blogs = db.blogs.map(function (b) { return b.id === editingId ? Object.assign({}, b, payload) : b; });
+        } else {
+          db.blogs.unshift(payload);
+        }
+        A.saveDB(db);
+        modal.classList.remove("is-open");
+        A.showToast("Publikasi disimpan");
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

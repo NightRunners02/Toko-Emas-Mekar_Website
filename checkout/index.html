@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout &amp; Preview Pesanan — Toko Emas Mekar</title>
+  <meta name="description" content="Halaman checkout dan preview barang yang dibeli di Toko Emas Mekar.">
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png" sizes="192x192">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #f6f6f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0d0d25;
+      --ink-muted: #64748b;
+      --accent: #ff8243;
+      --accent-dark: #e26a2c;
+      --gold: #b45309;
+      --green: #16a34a;
+      --red: #dc2626;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tabular {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Bar (3 zones) */
+    .checkout-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 18px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-link img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .header-nav a {
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-action:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* Layout */
+    .checkout-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .page-head {
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .page-head h1 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .page-head p {
+      margin: 6px 0 0;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .panel-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .panel-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .panel-body {
+      padding: 22px;
+    }
+
+    /* Cart Item Preview List */
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr) auto;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .cart-item-name {
+      font-weight: 700;
+      font-size: 15.5px;
+      margin: 0 0 4px;
+    }
+
+    .cart-item-specs {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .cart-item-unit {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .cart-item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .qty-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .qty-val {
+      min-width: 32px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cart-item-subtotal {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .remove-btn {
+      border: none;
+      background: transparent;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .remove-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick Catalog Picker */
+    .quick-add-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quick-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+    }
+
+    .quick-card-title {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .quick-card-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--bg-surface);
+    }
+
+    .input, .select {
+      height: 40px;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Summary Totals */
+    .summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 18px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .summary-row.total {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+
+    .empty-box {
+      padding: 44px 24px;
+      text-align: center;
+    }
+
+    .empty-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .empty-box p {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+    }
+
+    /* Receipt Confirmation */
+    .receipt-card {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .receipt-status {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+      .quick-add-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-nav {
+        display: none;
+      }
+      .cart-item {
+        grid-template-columns: 64px minmax(0, 1fr);
+      }
+      .cart-item-right {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .form-grid, .quick-add-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="checkout-header">
+    <div class="header-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/images/MEKAR JEWRLY 2-01.png" alt="Logo Toko Emas Mekar">
+        <span>Toko Emas Mekar</span>
+      </a>
+      <nav class="header-nav" aria-label="Navigasi Checkout">
+        <a href="/">Beranda</a>
+        <a href="/#menu">Katalog Perhiasan</a>
+        <a href="/#about">Tentang Kami</a>
+        <a href="/#contact">Kontak</a>
+      </nav>
+      <a href="/#menu" class="header-action">
+        <i class="uil uil-arrow-left"></i>
+        <span>Kembali Belanja</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="checkout-container">
+    <div id="checkout-view">
+      <div class="page-head">
+        <div>
+          <h1>Checkout &amp; Preview Barang</h1>
+          <p>Periksa kembali rincian perhiasan yang Anda pilih sebelum mengonfirmasi pesanan.</p>
+        </div>
+        <span class="panel-meta tabular" id="cart-count-label">0 barang dipilih</span>
+      </div>
+
+      <div class="checkout-grid">
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <!-- Preview Barang yang Dibeli -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Preview Barang yang Dibeli</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="clear-cart-btn">Kosongkan</button>
+            </div>
+            <div id="cart-preview-container"></div>
+          </section>
+
+          <!-- Tambah Cepat dari Katalog -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Tambah Koleksi Lainnya</h2>
+              <a href="/#menu" class="panel-meta">Lihat semua di beranda &rarr;</a>
+            </div>
+            <div class="panel-body">
+              <div class="quick-add-grid" id="quick-add-grid"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Formulir Data Pembeli & Ringkasan Pembayaran -->
+        <aside class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Detail Pengiriman &amp; Pembayaran</h2>
+          </div>
+          <form class="panel-body" id="checkout-form">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label class="form-label" for="chk-name">Nama Lengkap</label>
+                <input class="input" id="chk-name" required placeholder="Contoh: Rina Sulastri">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="chk-phone">Nomor WhatsApp</label>
+                <input class="input" id="chk-phone" required placeholder="+62 812...">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="chk-email">Email (Opsional)</label>
+                <input class="input" id="chk-email" type="email" placeholder="nama@email.com">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="chk-type">Jenis Pesanan</label>
+                <select class="select" id="chk-type">
+                  <option value="Pembelian Katalog">Pembelian Katalog</option>
+                  <option value="Pesanan Grosir">Pesanan Grosir</option>
+                  <option value="Jasa Custom">Jasa Custom</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="chk-shipping">Metode Pengambilan</label>
+                <select class="select" id="chk-shipping">
+                  <option value="Ambil di Toko">Ambil di Toko (Gratis)</option>
+                  <option value="Kurir Asuransi">Kurir Asuransi (IDR 25.000)</option>
+                </select>
+              </div>
+              <div class="form-field full" id="address-field" style="display:none">
+                <label class="form-label" for="chk-address">Alamat Lengkap Pengiriman</label>
+                <textarea class="textarea" id="chk-address" rows="2" placeholder="Jalan, Kecamatan, Kota, Kode Pos"></textarea>
+              </div>
+              <div class="form-field full">
+                <label class="form-label" for="chk-payment">Metode Pembayaran</label>
+                <select class="select" id="chk-payment">
+                  <option value="Bayar di Toko">Bayar di Toko (Cash / Debit / QRIS)</option>
+                  <option value="Transfer Bank">Transfer Bank</option>
+                  <option value="QRIS">QRIS Toko Emas Mekar</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label class="form-label" for="chk-notes">Catatan Pesanan (Opsional)</label>
+                <textarea class="textarea" id="chk-notes" rows="2" placeholder="Contoh: Ukuran cincin 14, bungkus kotak hadiah"></textarea>
+              </div>
+            </div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal Barang</span>
+                <span class="tabular" id="sum-subtotal">IDR 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Biaya Pengiriman &amp; Asuransi</span>
+                <span class="tabular" id="sum-shipping">IDR 0</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total Pembayaran</span>
+                <span class="tabular" id="sum-total">IDR 0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submit-order-btn">
+              Konfirmasi Pesanan
+            </button>
+          </form>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Bukti / Preview Pesanan Setelah Checkout -->
+    <section id="receipt-view" style="display:none">
+      <div class="panel receipt-card">
+        <div class="panel-header">
+          <div>
+            <div class="receipt-status">Pesanan Berhasil Dicatat</div>
+            <h2 class="panel-title" id="rcp-code" style="margin-top:4px">ORD-00000</h2>
+          </div>
+          <span class="panel-meta tabular" id="rcp-date"></span>
+        </div>
+        <div class="panel-body">
+          <div class="grid-info" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px">
+            <div>
+              <div class="panel-meta">Pembeli</div>
+              <div style="font-weight:600" id="rcp-customer"></div>
+              <div class="panel-meta tabular" id="rcp-phone"></div>
+            </div>
+            <div>
+              <div class="panel-meta">Pengambilan &amp; Pembayaran</div>
+              <div style="font-weight:600" id="rcp-method"></div>
+              <div class="panel-meta" id="rcp-address"></div>
+            </div>
+          </div>
+
+          <h3 style="margin:0 0 10px;font-size:14px">Rincian Barang yang Dibeli</h3>
+          <div id="rcp-items" style="border:1px solid var(--border);border-radius:10px;overflow:hidden"></div>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Subtotal Barang</span>
+              <span class="tabular" id="rcp-subtotal"></span>
+            </div>
+            <div class="summary-row">
+              <span>Biaya Pengiriman</span>
+              <span class="tabular" id="rcp-shipping"></span>
+            </div>
+            <div class="summary-row total">
+              <span>Total Dibayar</span>
+              <span class="tabular" id="rcp-total"></span>
+            </div>
+          </div>
+
+          <div class="receipt-actions">
+            <a href="#" id="rcp-wa-link" target="_blank" rel="noopener" class="btn btn-primary" style="width:auto">
+              <i class="uil uil-whatsapp"></i>
+              <span>Kirim Konfirmasi ke WhatsApp Toko</span>
+            </a>
+            <a href="/admin/pesanan/" class="btn btn-secondary">Lihat di Admin Pesanan</a>
+            <a href="/" class="btn btn-secondary">Kembali ke Beranda</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var CART_KEY = "mekar_emas_cart_v1";
+      var A = window.MekarAdmin;
+
+      function getCart() {
+        try {
+          return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      }
+
+      function formatIDR(num) {
+        return "IDR " + (Number(num) || 0).toLocaleString("id-ID");
+      }
+
+      function getShippingFee() {
+        return document.getElementById("chk-shipping").value === "Kurir Asuransi" ? 25000 : 0;
+      }
+
+      function renderCart() {
+        var cart = getCart();
+        var db = A.getDB();
+        var container = document.getElementById("cart-preview-container");
+        var totalQty = cart.reduce(function (s, i) { return s + (Number(i.qty) || 1); }, 0);
+        document.getElementById("cart-count-label").textContent = totalQty + " barang dipilih";
+
+        var subtotal = 0;
+        if (!cart.length) {
+          container.innerHTML =
+            '<div class="empty-box">' +
+            '  <h3>Keranjang Anda masih kosong</h3>' +
+            '  <p>Pilih perhiasan dari koleksi di bawah atau kembali ke katalog utama untuk menambahkan barang.</p>' +
+            '  <a href="/#menu" class="btn btn-secondary btn-sm">Jelajahi Katalog</a>' +
+            '</div>';
+          document.getElementById("submit-order-btn").disabled = true;
+        } else {
+          document.getElementById("submit-order-btn").disabled = false;
+          var listHtml = cart.map(function (item, idx) {
+            var matched = db.products.find(function (p) { return p.name === item.name || p.id === item.id; });
+            var img = item.imageUrl || (matched && matched.imageUrl) || "/assets/images/dish/publish1.jpg";
+            var specs = item.specs || (matched ? (matched.weightGrams + " Grm (" + matched.karat + ") · " + matched.material) : "Koleksi Toko Emas Mekar");
+            var unitPrice = Number(item.price) || (matched && matched.priceIdr) || 300000;
+            var qty = Number(item.qty) || 1;
+            var lineTotal = unitPrice * qty;
+            subtotal += lineTotal;
+
+            return (
+              '<div class="cart-item">' +
+              '  <img class="cart-thumb" src="' + A.escapeHTML(img) + '" alt="' + A.escapeHTML(item.name) + '">' +
+              '  <div>' +
+              '    <div class="cart-item-name">' + A.escapeHTML(item.name) + '</div>' +
+              '    <div class="cart-item-specs">' + A.escapeHTML(specs) + '</div>' +
+              '    <div class="cart-item-unit tabular">' + formatIDR(unitPrice) + ' / item</div>' +
+              '  </div>' +
+              '  <div class="cart-item-right">' +
+              '    <div class="qty-control">' +
+              '      <button type="button" class="qty-btn" data-dec="' + idx + '" aria-label="Kurangi jumlah">-</button>' +
+              '      <span class="qty-val tabular">' + qty + '</span>' +
+              '      <button type="button" class="qty-btn" data-inc="' + idx + '" aria-label="Tambah jumlah">+</button>' +
+              '    </div>' +
+              '    <div class="cart-item-subtotal tabular">' + formatIDR(lineTotal) + '</div>' +
+              '    <button type="button" class="remove-btn" data-remove="' + idx + '">Hapus</button>' +
+              '  </div>' +
+              '</div>'
+            );
+          }).join("");
+          container.innerHTML = '<div class="cart-list">' + listHtml + '</div>';
+        }
+
+        var ship = cart.length ? getShippingFee() : 0;
+        document.getElementById("sum-subtotal").textContent = formatIDR(subtotal);
+        document.getElementById("sum-shipping").textContent = formatIDR(ship);
+        document.getElementById("sum-total").textContent = formatIDR(subtotal + ship);
+      }
+
+      function renderQuickCatalog() {
+        var db = A.getDB();
+        var grid = document.getElementById("quick-add-grid");
+        grid.innerHTML = db.products.slice(0, 6).map(function (p) {
+          return (
+            '<div class="quick-card">' +
+            '  <img src="' + A.escapeHTML(p.imageUrl) + '" alt="' + A.escapeHTML(p.name) + '">' +
+            '  <div class="quick-card-title">' + A.escapeHTML(p.name) + '</div>' +
+            '  <div class="quick-card-meta">' + A.escapeHTML(p.weightGrams + ' Grm (' + p.karat + ') · ' + p.material) + '</div>' +
+            '  <div class="tabular" style="font-weight:700;font-size:13px">' + formatIDR(p.priceIdr) + '</div>' +
+            '  <button type="button" class="btn btn-secondary btn-sm" data-quick-add="' + A.escapeHTML(p.id) + '">+ Tambah</button>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("cart-preview-container").addEventListener("click", function (e) {
+        var inc = e.target.getAttribute("data-inc");
+        var dec = e.target.getAttribute("data-dec");
+        var rem = e.target.getAttribute("data-remove");
+        var cart = getCart();
+        if (inc !== null) {
+          cart[Number(inc)].qty = (Number(cart[Number(inc)].qty) || 1) + 1;
+          saveCart(cart);
+          renderCart();
+        } else if (dec !== null) {
+          var idx = Number(dec);
+          if ((Number(cart[idx].qty) || 1) > 1) {
+            cart[idx].qty -= 1;
+          } else {
+            cart.splice(idx, 1);
+          }
+          saveCart(cart);
+          renderCart();
+        } else if (rem !== null) {
+          cart.splice(Number(rem), 1);
+          saveCart(cart);
+          renderCart();
+        }
+      });
+
+      document.getElementById("quick-add-grid").addEventListener("click", function (e) {
+        var prodId = e.target.getAttribute("data-quick-add");
+        if (!prodId) return;
+        var db = A.getDB();
+        var p = db.products.find(function (item) { return item.id === prodId; });
+        if (!p) return;
+        var cart = getCart();
+        var existing = cart.find(function (c) { return c.name === p.name; });
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            id: p.id,
+            name: p.name,
+            specs: p.weightGrams + " Grm (" + p.karat + ") · " + p.material,
+            weightGrams: p.weightGrams,
+            karat: p.karat,
+            material: p.material,
+            imageUrl: p.imageUrl,
+            price: p.priceIdr,
+            qty: 1
+          });
+        }
+        saveCart(cart);
+        renderCart();
+      });
+
+      document.getElementById("clear-cart-btn").addEventListener("click", function () {
+        saveCart([]);
+        renderCart();
+      });
+
+      document.getElementById("chk-shipping").addEventListener("change", function () {
+        var needAddr = this.value === "Kurir Asuransi";
+        var addrWrap = document.getElementById("address-field");
+        var addrInput = document.getElementById("chk-address");
+        addrWrap.style.display = needAddr ? "flex" : "none";
+        addrInput.required = needAddr;
+        renderCart();
+      });
+
+      document.getElementById("checkout-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var cart = getCart();
+        if (!cart.length) return;
+
+        var db = A.getDB();
+        var subtotal = 0;
+        var enrichedItems = cart.map(function (item) {
+          var matched = db.products.find(function (p) { return p.name === item.name || p.id === item.id; });
+          var unitPrice = Number(item.price) || (matched && matched.priceIdr) || 300000;
+          var qty = Number(item.qty) || 1;
+          subtotal += unitPrice * qty;
+          return {
+            productId: (matched && matched.id) || item.id || null,
+            name: item.name,
+            specs: item.specs || (matched ? (matched.weightGrams + " Grm (" + matched.karat + ") · " + matched.material) : "-"),
+            weightGrams: item.weightGrams || (matched && matched.weightGrams) || null,
+            karat: item.karat || (matched && matched.karat) || null,
+            material: item.material || (matched && matched.material) || null,
+            imageUrl: item.imageUrl || (matched && matched.imageUrl) || "/assets/images/dish/publish1.jpg",
+            unitPriceIdr: unitPrice,
+            qty: qty,
+            subtotalIdr: unitPrice * qty
+          };
+        });
+
+        var shippingFee = getShippingFee();
+        var totalIdr = subtotal + shippingFee;
+        var orderCode = "ORD-" + Date.now().toString().slice(-5);
+        var today = new Date().toISOString().slice(0, 10);
+        var customerName = document.getElementById("chk-name").value.trim();
+        var phone = document.getElementById("chk-phone").value.trim();
+        var email = document.getElementById("chk-email").value.trim();
+        var orderType = document.getElementById("chk-type").value;
+        var shippingMethod = document.getElementById("chk-shipping").value;
+        var shippingAddress = document.getElementById("chk-address").value.trim();
+        var paymentMethod = document.getElementById("chk-payment").value;
+        var notes = document.getElementById("chk-notes").value.trim();
+        var summary = enrichedItems.map(function (i) { return i.qty + "x " + i.name; }).join(", ");
+
+        var orderRecord = {
+          id: orderCode,
+          customerName: customerName,
+          phone: phone,
+          email: email,
+          type: orderType,
+          shippingMethod: shippingMethod,
+          shippingAddress: shippingAddress,
+          paymentMethod: paymentMethod,
+          notes: notes,
+          itemsSummary: summary,
+          items: enrichedItems,
+          subtotalIdr: subtotal,
+          shippingFeeIdr: shippingFee,
+          totalIdr: totalIdr,
+          status: "pending",
+          paymentStatus: "unpaid",
+          createdAt: today
+        };
+
+        db.orders.unshift(orderRecord);
+        A.saveDB(db);
+        saveCart([]);
+
+        document.getElementById("checkout-view").style.display = "none";
+        document.getElementById("receipt-view").style.display = "block";
+        document.getElementById("rcp-code").textContent = orderCode;
+        document.getElementById("rcp-date").textContent = today;
+        document.getElementById("rcp-customer").textContent = customerName;
+        document.getElementById("rcp-phone").textContent = phone + (email ? " · " + email : "");
+        document.getElementById("rcp-method").textContent = shippingMethod + " · " + paymentMethod;
+        document.getElementById("rcp-address").textContent = shippingAddress || "Diambil langsung di Toko Emas Mekar";
+        document.getElementById("rcp-subtotal").textContent = formatIDR(subtotal);
+        document.getElementById("rcp-shipping").textContent = formatIDR(shippingFee);
+        document.getElementById("rcp-total").textContent = formatIDR(totalIdr);
+
+        document.getElementById("rcp-items").innerHTML = enrichedItems.map(function (it) {
+          return (
+            '<div class="cart-item" style="padding:12px 16px">' +
+            '  <img class="cart-thumb" style="width:56px;height:56px" src="' + A.escapeHTML(it.imageUrl) + '" alt="' + A.escapeHTML(it.name) + '">' +
+            '  <div>' +
+            '    <div class="cart-item-name" style="font-size:14px">' + A.escapeHTML(it.name) + '</div>' +
+            '    <div class="cart-item-specs" style="margin:0">' + A.escapeHTML(it.specs) + ' · ' + it.qty + ' x ' + formatIDR(it.unitPriceIdr) + '</div>' +
+            '  </div>' +
+            '  <div class="cart-item-subtotal tabular">' + formatIDR(it.subtotalIdr) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        var waMsg =
+          "Halo Toko Emas Mekar, saya ingin konfirmasi pesanan " + orderCode + ":\n" +
+          "Nama: " + customerName + "\n" +
+          "Barang: " + summary + "\n" +
+          "Pengambilan: " + shippingMethod + "\n" +
+          "Pembayaran: " + paymentMethod + "\n" +
+          "Total: " + formatIDR(totalIdr);
+        document.getElementById("rcp-wa-link").href = "https://wa.me/6281256653063?text=" + encodeURIComponent(waMsg);
+      });
+
+      renderQuickCatalog();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

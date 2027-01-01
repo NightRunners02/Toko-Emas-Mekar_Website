@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan &amp; Keranjang — Admin Toko Emas Mekar</title>
+  <link rel="icon" href="/assets/images/MEKAR JEWRLY 2-01.png" type="image/png">
+  <link rel="stylesheet" href="/admin/shared/admin.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-shell"></div>
+
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Pesanan &amp; Keranjang</h1>
+        <p class="page-subtitle">Pantau pesanan dari keranjang website, pembelian grosir/eceran, serta pengajuan Jasa Custom dan Jasa Cuci.</p>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-secondary" id="export-btn">Ekspor CSV</button>
+        <button type="button" class="btn btn-primary" id="add-btn">+ Catat Pesanan</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div class="toolbar" style="width:100%">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="input" id="search-input" placeholder="Cari kode pesanan, pelanggan, atau item...">
+          </div>
+          <div class="segmented-control" id="status-filter">
+            <button type="button" class="segment-btn is-active" data-status="all">Semua</button>
+            <button type="button" class="segment-btn" data-status="pending">Menunggu</button>
+            <button type="button" class="segment-btn" data-status="processing">Diproses</button>
+            <button type="button" class="segment-btn" data-status="completed">Selesai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kode &amp; Tanggal</th>
+              <th>Pelanggan</th>
+              <th>Tipe &amp; Rincian Item</th>
+              <th class="num-col">Total</th>
+              <th>Status</th>
+              <th class="num-col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="order-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Catat Pesanan Baru</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-modal">Tutup</button>
+      </div>
+      <form id="order-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="ord-name">Nama Pelanggan</label>
+              <input class="input" id="ord-name" required placeholder="Nama pelanggan">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="ord-phone">Nomor WhatsApp / Telepon</label>
+              <input class="input" id="ord-phone" required value="+62 812">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="ord-type">Jenis Pesanan</label>
+              <select class="select" id="ord-type">
+                <option value="Pembelian Katalog">Pembelian Katalog</option>
+                <option value="Pesanan Grosir">Pesanan Grosir</option>
+                <option value="Jasa Custom">Jasa Custom</option>
+                <option value="Jasa Cuci">Jasa Cuci</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="ord-total">Total (IDR)</label>
+              <input class="input" id="ord-total" type="number" min="0" step="1000" required value="300000">
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="ord-items">Rincian Item / Permintaan</label>
+              <textarea class="textarea" id="ord-items" rows="3" required placeholder="Contoh: 1x Cincin Couple 16K Perak"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Pesanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="preview-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="preview-modal-title">Preview Pesanan</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-preview">Tutup</button>
+      </div>
+      <div class="modal-body" id="preview-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/admin/shared/admin-app.js"></script>
+  <script>
+    (function () {
+      var A = window.MekarAdmin;
+      A.mountShell({
+        activeId: "pesanan",
+        breadcrumb: "Pesanan & Keranjang"
+      });
+
+      var currentStatus = "all";
+      var searchQuery = "";
+      var modal = document.getElementById("order-modal");
+
+      function render() {
+        var db = A.getDB();
+        var filtered = db.orders.filter(function (o) {
+          var matchSt = currentStatus === "all" || o.status === currentStatus;
+          var q = searchQuery.toLowerCase();
+          var matchQ = !q ||
+            o.id.toLowerCase().indexOf(q) !== -1 ||
+            o.customerName.toLowerCase().indexOf(q) !== -1 ||
+            o.itemsSummary.toLowerCase().indexOf(q) !== -1;
+          return matchSt && matchQ;
+        });
+
+        var tbody = document.getElementById("orders-body");
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><h3>Belum ada pesanan di kategori ini</h3><p>Pesanan baru dari keranjang website atau catatan admin akan tampil di sini.</p></div></td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (o) {
+          return (
+            '<tr>' +
+            '  <td><div class="item-title tabular">' + A.escapeHTML(o.id) + '</div><div class="item-meta tabular">' + A.escapeHTML(o.createdAt) + '</div></td>' +
+            '  <td><div class="item-title">' + A.escapeHTML(o.customerName) + '</div><div class="item-meta tabular">' + A.escapeHTML(o.phone) + '</div></td>' +
+            '  <td><div class="item-title">' + A.escapeHTML(o.type) + '</div><div class="item-meta">' + A.escapeHTML(o.itemsSummary) + '</div></td>' +
+            '  <td class="num-col tabular">' + A.formatIDR(o.totalIdr) + '</td>' +
+            '  <td>' +
+            '    <select class="select" data-status-id="' + A.escapeHTML(o.id) + '" style="height:32px;min-width:130px">' +
+            '      <option value="pending"' + (o.status === 'pending' ? ' selected' : '') + '>Menunggu</option>' +
+            '      <option value="processing"' + (o.status === 'processing' ? ' selected' : '') + '>Diproses</option>' +
+            '      <option value="completed"' + (o.status === 'completed' ? ' selected' : '') + '>Selesai</option>' +
+            '      <option value="cancelled"' + (o.status === 'cancelled' ? ' selected' : '') + '>Dibatalkan</option>' +
+            '    </select>' +
+            '  </td>' +
+            '  <td class="num-col"><div class="row-actions">' +
+            '    <button type="button" class="btn btn-secondary btn-sm" data-preview="' + A.escapeHTML(o.id) + '">Preview</button>' +
+            '    <button type="button" class="btn btn-danger btn-sm" data-delete="' + A.escapeHTML(o.id) + '">Hapus</button>' +
+            '  </div></td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("add-btn").addEventListener("click", function () { modal.classList.add("is-open"); });
+      document.getElementById("close-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+      document.getElementById("cancel-modal").addEventListener("click", function () { modal.classList.remove("is-open"); });
+
+      document.getElementById("search-input").addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        render();
+      });
+
+      document.getElementById("status-filter").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-status]");
+        if (!btn) return;
+        currentStatus = btn.getAttribute("data-status");
+        document.querySelectorAll("#status-filter .segment-btn").forEach(function (el) {
+          el.classList.toggle("is-active", el === btn);
+        });
+        render();
+      });
+
+      document.getElementById("orders-body").addEventListener("change", function (e) {
+        var id = e.target.getAttribute("data-status-id");
+        if (!id) return;
+        var db = A.getDB();
+        db.orders = db.orders.map(function (o) {
+          return o.id === id ? Object.assign({}, o, { status: e.target.value }) : o;
+        });
+        A.saveDB(db);
+        A.showToast("Status pesanan " + id + " diperbarui");
+      });
+
+      var previewModal = document.getElementById("preview-modal");
+      document.getElementById("close-preview").addEventListener("click", function () { previewModal.classList.remove("is-open"); });
+
+      document.getElementById("orders-body").addEventListener("click", function (e) {
+        var previewId = e.target.getAttribute("data-preview");
+        var delId = e.target.getAttribute("data-delete");
+        var db = A.getDB();
+        if (previewId) {
+          var ord = db.orders.find(function (o) { return o.id === previewId; });
+          if (!ord) return;
+          document.getElementById("preview-modal-title").textContent = "Detail " + ord.id;
+          var itemsHtml = Array.isArray(ord.items) && ord.items.length
+            ? ord.items.map(function (it) {
+                return (
+                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-hairline)">' +
+                  '  <div class="item-cell">' +
+                  '    <img class="item-thumb" src="' + A.escapeHTML(it.imageUrl || "/assets/images/dish/publish1.jpg") + '" alt="' + A.escapeHTML(it.name) + '">' +
+                  '    <div><div class="item-title">' + A.escapeHTML(it.name) + '</div><div class="item-meta">' + A.escapeHTML(it.specs || "") + ' · ' + it.qty + ' x ' + A.formatIDR(it.unitPriceIdr) + '</div></div>' +
+                  '  </div>' +
+                  '  <div class="tabular" style="font-weight:600">' + A.formatIDR(it.subtotalIdr) + '</div>' +
+                  '</div>'
+                );
+              }).join("")
+            : '<p style="margin:0;color:var(--text-secondary)">' + A.escapeHTML(ord.itemsSummary) + '</p>';
+          document.getElementById("preview-modal-body").innerHTML =
+            '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px">' +
+            '  <div><div class="item-meta">Pelanggan</div><div class="item-title">' + A.escapeHTML(ord.customerName) + '</div><div class="item-meta tabular">' + A.escapeHTML(ord.phone) + '</div></div>' +
+            '  <div><div class="item-meta">Pengambilan &amp; Pembayaran</div><div class="item-title">' + A.escapeHTML((ord.shippingMethod || "Ambil di Toko") + " · " + (ord.paymentMethod || "Bayar di Toko")) + '</div><div class="item-meta">' + A.escapeHTML(ord.shippingAddress || "-") + '</div></div>' +
+            '</div>' +
+            '<div style="margin-bottom:12px">' + itemsHtml + '</div>' +
+            (ord.notes ? '<div class="item-meta" style="margin-bottom:12px">Catatan: ' + A.escapeHTML(ord.notes) + '</div>' : '') +
+            '<div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px"><span>Total</span><span class="tabular">' + A.formatIDR(ord.totalIdr) + '</span></div>';
+          previewModal.classList.add("is-open");
+          return;
+        }
+        if (!delId) return;
+        db.orders = db.orders.filter(function (o) { return o.id !== delId; });
+        A.saveDB(db);
+        A.showToast("Pesanan dihapus");
+        render();
+      });
+
+      document.getElementById("order-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var db = A.getDB();
+        db.orders.unshift({
+          id: "ORD-" + Date.now().toString().slice(-5),
+          customerName: document.getElementById("ord-name").value.trim(),
+          phone: document.getElementById("ord-phone").value.trim(),
+          type: document.getElementById("ord-type").value,
+          itemsSummary: document.getElementById("ord-items").value.trim(),
+          totalIdr: Number(document.getElementById("ord-total").value),
+          status: "pending",
+          createdAt: new Date().toISOString().slice(0, 10)
+        });
+        A.saveDB(db);
+        e.target.reset();
+        modal.classList.remove("is-open");
+        A.showToast("Pesanan baru dicatat");
+        render();
+      });
+
+      document.getElementById("export-btn").addEventListener("click", function () {
+        var db = A.getDB();
+        A.exportCSV(
+          "pesanan-toko-emas-mekar.csv",
+          ["Kode", "Tanggal", "Pelanggan", "Telepon", "Tipe", "Rincian", "Total_IDR", "Status"],
+          db.orders.map(function (o) {
+            return [o.id, o.createdAt, o.customerName, o.phone, o.type, o.itemsSummary, o.totalIdr, o.status];
+          })
+        );
+        A.showToast("File CSV pesanan diunduh");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
