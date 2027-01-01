@@ -3,7 +3,6 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
-  "public": ".",
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
     { "source": "/checkout", "destination": "/checkout/index.html" },
