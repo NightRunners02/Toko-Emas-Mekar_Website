@@ -1,6 +1,6 @@
 # Toko Emas Mekar — Website & Admin Dashboard
 
-Platform web resmi **Toko Emas Mekar** yang terdiri dari etalase storefront publik dan **Admin Dashboard** modular (setiap menu sidebar ditempatkan pada folder masing-masing), dilengkapi konfigurasi routing [`vercel.json`](./vercel.json) serta skema database PostgreSQL siap pakai untuk **Supabase** di [`database/supabase_schema.sql`](./database/supabase_schema.sql).
+Platform web resmi **Toko Emas Mekar** yang terdiri dari etalase storefront publik dan **Admin Dashboard** modular (setiap menu sidebar ditempatkan pada folder masing-masing), dilengkapi konfigurasi routing [`netlify.toml`](./netlify.toml) serta skema database PostgreSQL siap pakai untuk **Supabase** di [`database/supabase_schema.sql`](./database/supabase_schema.sql).
 
 ---
 
@@ -18,7 +18,7 @@ Platform web resmi **Toko Emas Mekar** yang terdiri dari etalase storefront publ
 
 - **Storefront Publik ([`index.html`](./index.html))**: Menampilkan hero koleksi unggulan (*Cincin Permata*), partner perusahaan, profil toko (emas 8K, 10K, 16K, 18K, 22K, 24K & perak 925), video proses pembuatan, katalog filter interaktif (*Semua, Cincin, Gelang, Anting*), layanan *Jasa Custom* & *Jasa Cuci*, lokasi Google Maps, tim, testimoni pelanggan, FAQ, blog publikasi, newsletter, serta keranjang belanja yang terhubung dengan dashboard admin.
 - **Dashboard Admin Modular (`/admin/*`)**: Setiap item sidebar memiliki foldernya sendiri dan berbagi shell navigasi serta penyimpanan data di [`admin/shared/`](./admin/shared/admin-app.js).
-- **Routing Vercel & Express**: Mendukung URL bersih (`cleanUrls`) baik saat dijalankan dengan `node server.js` maupun saat dideploy ke Vercel via [`vercel.json`](./vercel.json).
+- **Routing Netlify & Express**: Mendukung URL bersih dan *redirect rules* baik saat dijalankan dengan `node server.js` maupun saat dideploy ke Netlify via [`netlify.toml`](./netlify.toml).
 - **Skema Supabase PostgreSQL**: 12 tabel ternormalisasi lengkap dengan *Row Level Security (RLS)*, *trigger* `updated_at`, dan data awal (*seed data*).
 
 ---
@@ -28,7 +28,7 @@ Platform web resmi **Toko Emas Mekar** yang terdiri dari etalase storefront publ
 ```text
 .
 ├── index.html                      # Halaman utama storefront Toko Emas Mekar
-├── vercel.json                     # Konfigurasi routing & header keamanan Vercel
+├── netlify.toml                    # Konfigurasi routing & header keamanan Netlify
 ├── server.js                       # Server Node.js + Express (port 3000)
 ├── package.json                    # Dependensi & skrip npm
 ├── metadata.json                   # Metadata aplikasi
@@ -118,13 +118,14 @@ Akses aplikasi di browser:
 - **Storefront**: `http://localhost:3000/`
 - **Admin Dashboard**: `http://localhost:3000/admin/dashboard/`
 
-### 2. Deploy ke Vercel
+### 2. Deploy ke Netlify
 
-Proyek ini sudah dilengkapi [`vercel.json`](./vercel.json) dengan `cleanUrls` dan *rewrite rules* untuk seluruh rute storefront maupun setiap folder sidebar admin:
+Proyek ini sudah dilengkapi [`netlify.toml`](./netlify.toml) dengan *redirect rules* SPA dan header cache untuk seluruh rute storefront, halaman hukum, maupun folder admin:
 
-```bash
-npx vercel --prod
-```
+- Hubungkan repositori Anda ke Netlify, atau deploy via Netlify CLI:
+  ```bash
+  npx netlify deploy --prod
+  ```
 
 ---
 

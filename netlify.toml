@@ -1,0 +1,164 @@
+[build]
+  publish = "."
+  command = "echo 'Static site ready for Netlify'"
+
+[[redirects]]
+  from = "/checkout"
+  to = "/checkout/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/checkout/"
+  to = "/checkout/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/syarat-ketentuan"
+  to = "/syarat-ketentuan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/syarat-ketentuan/"
+  to = "/syarat-ketentuan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/kebijakan-privasi"
+  to = "/kebijakan-privasi/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/kebijakan-privasi/"
+  to = "/kebijakan-privasi/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/kebijakan-cookie"
+  to = "/kebijakan-cookie/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/kebijakan-cookie/"
+  to = "/kebijakan-cookie/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/"
+  to = "/admin/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/login"
+  to = "/admin/login/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/login/"
+  to = "/admin/login/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/dashboard"
+  to = "/admin/dashboard/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/dashboard/"
+  to = "/admin/dashboard/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/perhiasan"
+  to = "/admin/perhiasan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/perhiasan/"
+  to = "/admin/perhiasan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/pesanan"
+  to = "/admin/pesanan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/pesanan/"
+  to = "/admin/pesanan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/layanan"
+  to = "/admin/layanan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/layanan/"
+  to = "/admin/layanan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/blog"
+  to = "/admin/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/blog/"
+  to = "/admin/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/testimoni-faq"
+  to = "/admin/testimoni-faq/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/testimoni-faq/"
+  to = "/admin/testimoni-faq/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/tim-partner"
+  to = "/admin/tim-partner/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/tim-partner/"
+  to = "/admin/tim-partner/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/newsletter"
+  to = "/admin/newsletter/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/newsletter/"
+  to = "/admin/newsletter/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/pengaturan"
+  to = "/admin/pengaturan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/pengaturan/"
+  to = "/admin/pengaturan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=31536000, immutable"
